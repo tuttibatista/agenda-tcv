@@ -1,0 +1,1267 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Agenda TCV</title>
+<meta name="claude:search" content="Agenda de postagem e gravação da rede TCV, com calendário mensal de posts, lista estilo planilha, controle de publis e contratos, agenda de gravação com rotina semanal e painel de desempenho. Funciona como um calendário editorial ou planner de conteúdo para redes sociais.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: faixa verde do @ como na planilha antiga, faixa de alertas, abas de trabalho (agenda, lista, publis, desempenho) */
+:root{
+  --bg:#f1f4ed; --surface:#ffffff; --sunk:#e7ece1; --ink:#16200e; --muted:#5a6650; --line:#d6ddcd;
+  --band:#2f6b1f; --band-eo:#6a2bc4; --on-band:#ffffff; --accent:#2f6b1f; --on-accent:#ffffff; --danger:#c8372a;
+  --st-ideia:#7b8474; --st-gravar:#cc3426; --st-editar:#b87300; --st-aprovar:#7539db; --st-aprovado:#0b8a8f; --st-agendado:#2360c4; --rot:#e9b824; --st-postado:#1d8738;
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10140d; --surface:#192015; --sunk:#141a10; --ink:#e7eee0; --muted:#9ca792; --line:#2b3425;
+  --band:#1f4614; --band-eo:#3d1a72; --on-band:#f1f7ec; --accent:#74c255; --on-accent:#0d1808; --danger:#f0675a;
+  --st-ideia:#929b8b; --st-gravar:#f26a5c; --st-editar:#f0b13c; --st-aprovar:#a983f6; --st-aprovado:#3cc8c4; --st-agendado:#6c9ef0; --rot:#d9a91a; --st-postado:#55c76e;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10140d; --surface:#192015; --sunk:#141a10; --ink:#e7eee0; --muted:#9ca792; --line:#2b3425;
+  --band:#1f4614; --band-eo:#3d1a72; --on-band:#f1f7ec; --accent:#74c255; --on-accent:#0d1808; --danger:#f0675a;
+  --st-ideia:#929b8b; --st-gravar:#f26a5c; --st-editar:#f0b13c; --st-aprovar:#a983f6; --st-aprovado:#3cc8c4; --st-agendado:#6c9ef0; --rot:#d9a91a; --st-postado:#55c76e;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--f-body);font-variant-numeric:tabular-nums}
+.in{max-width:1260px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+
+/* faixa: gramado de estádio com listras de corte */
+.band{background:repeating-linear-gradient(90deg,transparent 0 64px,rgb(255 255 255/.05) 64px 128px),radial-gradient(120% 140% at 85% -20%,#3f9a24 0,transparent 55%),linear-gradient(180deg,#123d0a,#0b2a07);color:var(--on-band);border-bottom:3px solid #b8f02a}
+.brandrow{display:flex;align-items:center;gap:14px}
+.tcvlogo{width:clamp(64px,10vw,92px);height:auto;flex:none;filter:drop-shadow(0 6px 14px rgb(0 0 0/.35))}
+.tcvname{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5.5vw,52px);line-height:1;letter-spacing:-.02em}
+.tcvname b{color:#c6f53a;font-weight:800}
+.band .acct{font-size:clamp(15px,2.2vw,20px);opacity:.9;padding:4px 10px;margin-top:6px}
+.tabs a[aria-current="page"]{box-shadow:inset 0 3px 0 #b8f02a}
+:root[data-acct="eotutti"] .band{background:var(--band-eo)}
+.accts{display:flex;gap:4px 6px;flex-wrap:wrap;margin-left:-10px}
+.acct{all:unset;cursor:pointer;font-family:var(--f-display);font-weight:800;font-size:clamp(22px,4.2vw,40px);letter-spacing:-.015em;line-height:1;padding:5px 10px;border-radius:10px;opacity:.55}
+.acct:hover{opacity:.85}
+.acct[aria-pressed="true"]{opacity:1;background:color-mix(in srgb,var(--on-band) 15%,transparent)}
+.acct:focus-visible{outline:2px solid var(--on-band)}
+.band .in{padding-block:18px 0;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.handle{font-family:var(--f-display);font-weight:800;font-size:clamp(28px,5vw,44px);letter-spacing:-.015em;line-height:1}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.12em;opacity:.8;margin-bottom:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.band .btn{background:transparent;color:var(--on-band);border-color:color-mix(in srgb,var(--on-band) 45%,transparent)}
+.band .btn.primary{background:var(--on-band);color:var(--band);border-color:transparent}
+.tabs{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs a{color:var(--on-band);text-decoration:none;padding:10px 16px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;opacity:.8}
+.tabs a[aria-current="page"]{background:var(--bg);color:var(--ink);opacity:1}
+.tabs .count{font-size:12px;margin-left:6px;padding:1px 7px;border-radius:99px;background:color-mix(in srgb,currentColor 18%,transparent)}
+
+main .in{padding-block:18px 48px;display:flex;flex-direction:column;gap:18px}
+.note{padding:10px 14px;border-radius:var(--r);background:var(--sunk);color:var(--muted);font-size:14px}
+
+/* alertas */
+.alerts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.alerts:empty{display:none}
+.ov-h{font-size:22px;font-weight:800}
+.al.gav{cursor:pointer}
+.al.gav:hover{border-color:var(--c)}
+.al .sub{font-size:13px;line-height:1.35}
+.xdel{border:1px solid transparent;background:transparent;color:var(--muted);border-radius:99px;padding:3px 9px;font-size:12px;font-weight:700;white-space:nowrap}
+.xdel:hover{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
+.xdel.arm{background:var(--danger);color:#fff}
+#view{display:flex;flex-direction:column;gap:14px}
+/* calendário de gravação: quadradinhos, semana inteira por linha */
+.gcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.gcal .gw{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);text-align:center;padding-bottom:2px}
+.gsq{all:unset;box-sizing:border-box;cursor:pointer;aspect-ratio:1;min-width:0;border-radius:10px;background:var(--surface);border:1px solid var(--line);padding:6px;display:flex;flex-direction:column;gap:3px;overflow:hidden;position:relative}
+.gsq:hover{border-color:var(--accent)}
+.gsq:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.gsq .gn{font-family:var(--f-display);font-weight:800;font-size:18px;line-height:1}
+.gsq.out{visibility:hidden}
+.gsq.past .gn{opacity:.45}
+.gsq.today{box-shadow:inset 0 0 0 2px var(--accent)}
+.gsq.has{background:color-mix(in srgb,var(--c) 18%,var(--surface));border-color:var(--c)}
+.gsq.has .gn{color:var(--c);opacity:1}
+.gsq .gt{font-size:12px;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.gsq .gq{margin-top:auto;font-size:11px;font-weight:700;color:var(--c)}
+.gsq.late{outline:2px dashed var(--st-gravar);outline-offset:-3px}
+.gsq .gplus{position:absolute;right:7px;top:5px;color:var(--muted);font-size:16px;opacity:0}
+.gsq:hover .gplus{opacity:1}
+.gwk{grid-column:1/-1;height:0}
+.gsq .rt{font-size:11px;font-weight:700;line-height:1.2;padding:2px 5px;border-radius:4px;border-left:3px solid var(--rot);background:color-mix(in srgb,var(--rot) 22%,var(--surface));color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.gsq.rot:not(.has){border-color:color-mix(in srgb,var(--rot) 60%,var(--line))}
+.rot-box{border:1px solid color-mix(in srgb,var(--rot) 60%,var(--line));background:color-mix(in srgb,var(--rot) 12%,var(--surface));border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.rot-box h3{font-size:14px;font-family:var(--f-body);font-weight:800;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rot-box ul{margin:0;padding-left:18px;font-size:14px;display:flex;flex-direction:column;gap:2px}
+.rot-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:10px}
+.rot-grid textarea{min-height:92px}
+@media (max-width:720px){.gsq .rt{font-size:0;line-height:0;height:5px;padding:0;border-left:0;background:var(--rot)}}
+.psq{aspect-ratio:auto;min-height:118px}
+.psq .pl{display:block;font-size:11.5px;font-weight:600;line-height:1.25;padding:1px 5px;border-radius:4px;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psq .pl.late{outline:1.5px dashed var(--st-gravar);outline-offset:-1px}
+.psq .pmore{font-size:11px;font-weight:700;color:var(--muted)}
+.psq .pdots{display:none;flex-wrap:wrap;gap:3px;margin-top:auto}
+.psq .pdots i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.psq.has{background:var(--surface);border-color:var(--line)}
+.psq.has .gn{color:var(--ink)}
+@media (max-width:720px){.psq{min-height:0;aspect-ratio:1}.psq .pl,.psq .pmore{display:none}.psq .pdots{display:flex}}
+.nd{display:flex!important;align-items:center;gap:6px;text-transform:none!important;letter-spacing:0!important;font-weight:600!important;color:var(--ink)!important;font-size:13px!important;cursor:pointer;margin-top:2px}
+.nd input{width:16px!important;height:16px;margin:0;accent-color:var(--accent);padding:0!important}
+.f input:disabled{opacity:.45}
+.nodate{border:1px dashed var(--line);background:var(--surface);border-radius:var(--r);padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+.nodate h2{font-size:17px;font-weight:800}
+.nodate ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.nodate li button{border:1px solid var(--line);border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 10%,var(--surface));border-radius:8px;padding:6px 10px;font-size:13px;font-weight:600;text-align:left}
+.nets{display:flex;flex-wrap:wrap;gap:6px}
+.nets label{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
+.f .nets label{text-transform:none;letter-spacing:0;color:var(--ink);font-size:14px}
+.nets input{width:16px;height:16px;margin:0;accent-color:var(--accent)}
+.nets label:has(input:checked){background:color-mix(in srgb,var(--accent) 14%,var(--surface));border-color:var(--accent)}
+.nets label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.gi-list{display:flex;flex-direction:column;gap:6px}
+.gi{display:grid;grid-template-columns:22px minmax(0,1fr) 34px;gap:8px;align-items:center}
+.gi input[type=checkbox]{width:20px;height:20px;accent-color:var(--accent);margin:0}
+.gi input.gi-t{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--bg);width:100%;min-width:0}
+.gi.done input.gi-t{text-decoration:line-through;color:var(--muted)}
+.gi-x{border:0;background:transparent;color:var(--muted);font-size:20px;line-height:1;border-radius:8px;height:34px}
+.gi-x:hover{color:var(--danger);background:var(--sunk)}
+.gi-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gi-bar select{border:1px solid var(--line);border-radius:99px;padding:7px 12px;background:var(--surface);max-width:100%}
+.day-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.day-list li{border:1px solid var(--line);border-left:4px solid var(--c);border-radius:10px;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.day-list .dlt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.day-list .dlt small{color:var(--muted);font-size:12px}
+@media (max-width:720px){.gcal{gap:4px}.gsq{padding:4px;border-radius:8px;gap:1px}.gsq .gn{font-size:15px}.gsq .gt{font-size:9.5px;-webkit-line-clamp:2}.gsq .gq{font-size:9.5px}.gsq .gplus{display:none}}
+.gtitle{font-size:19px;font-weight:800;margin-top:6px}
+.al{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:flex;flex-direction:column;gap:6px;min-width:0;border-top:3px solid var(--c,var(--line))}
+.al h3{font-family:var(--f-body);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.al .n{font-family:var(--f-display);font-size:26px;font-weight:800;color:var(--c,var(--ink));line-height:1}
+.al ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.al li button{all:unset;cursor:pointer;display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.al li button:hover{text-decoration:underline}
+.al li button:focus-visible{outline:2px solid var(--accent)}
+.al .zero{font-size:13px;color:var(--muted)}
+.al .more{font-size:12px;color:var(--muted)}
+.al .more-btn{all:unset;cursor:pointer;font-size:13px;font-weight:700;color:var(--c);align-self:flex-start;padding:2px 0}
+.al .more-btn:hover{text-decoration:underline}
+.al .more-btn:focus-visible{outline:2px solid var(--accent)}
+.all-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.all-list li{border-top:1px solid var(--line)}
+.all-list li:first-child{border-top:0}
+.all-list button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 4px}
+.all-list button:hover{background:var(--sunk)}
+.all-list button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.all-list .ad{display:flex;flex-direction:column;line-height:1.15}
+.all-list .ad b{font-size:15px}
+.all-list .ad span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.all-list .at{font-weight:600;overflow-wrap:anywhere}
+.all-list .at small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+
+/* barra de ferramentas */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.month{display:flex;align-items:center;gap:6px}
+.month h2{font-size:24px;font-weight:800;min-width:9ch;text-transform:capitalize}
+.ic{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:18px;line-height:1}
+.seg{display:flex;background:var(--sunk);border-radius:999px;padding:3px;gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;border-radius:999px;padding:6px 12px;font-size:13px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgb(0 0 0/.12)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;background:var(--c)}
+
+/* chips */
+.chip{display:flex;align-items:center;gap:5px;width:100%;text-align:left;border:0;border-left:3px solid var(--c);background:color-mix(in srgb,var(--c) 13%,var(--surface));border-radius:5px;padding:3px 6px;font-size:12px;line-height:1.3;min-width:0}
+.chip span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.chip b{font-weight:700;flex:none}
+.chip.late{outline:1.5px dashed var(--st-gravar);outline-offset:-1px}
+.dot{width:8px;height:8px;border-radius:50%;flex:none;display:inline-block}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;padding:2px 9px;border-radius:99px;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);white-space:nowrap}
+
+/* calendário */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--line);gap:1px}
+.cal .dow{background:var(--sunk);font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);padding:8px;font-weight:700}
+.day{background:var(--surface);min-height:112px;padding:6px;display:flex;flex-direction:column;gap:3px;cursor:pointer;position:relative;min-width:0}
+.day:hover{background:color-mix(in srgb,var(--accent) 5%,var(--surface))}
+.day.out{background:var(--sunk)}
+.day.out .dn{opacity:.45}
+.dn{font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.day.today .dn b{background:var(--accent);color:var(--on-accent);border-radius:99px;padding:0 7px}
+.cell-add{border:0;background:transparent;color:var(--muted);font-size:16px;line-height:1;opacity:0;padding:0 4px}
+.day:hover .cell-add,.cell-add:focus-visible{opacity:1}
+.cal-list{display:none;flex-direction:column;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.cl-row{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;padding:8px 12px;border-top:1px solid var(--line)}
+.cl-row:first-child{border-top:0}
+.cl-row.today{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.cl-d{display:flex;flex-direction:column;line-height:1.1}
+.cl-d b{font-family:var(--f-display);font-size:20px}
+.cl-d span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.cl-c{display:flex;flex-direction:column;gap:4px;min-width:0}
+.add{all:unset;cursor:pointer;font-size:13px;color:var(--muted)}
+.add:hover{color:var(--accent)}
+.add:focus-visible{outline:2px solid var(--accent)}
+
+/* tabela estilo planilha */
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--on-band);background:var(--band);padding:9px 10px;font-weight:700;white-space:nowrap}
+td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:middle}
+tr.wk1 td{background:var(--sunk)}
+tr.late td:first-child{box-shadow:inset 3px 0 var(--st-gravar)}
+tr.today td{background:color-mix(in srgb,var(--accent) 10%,var(--surface))}
+td.wd{color:var(--muted);white-space:nowrap}
+td.num,th.num{text-align:right;white-space:nowrap}
+.link{all:unset;cursor:pointer;font-weight:600}
+.link:hover{text-decoration:underline}
+.link:focus-visible{outline:2px solid var(--accent)}
+.muted{color:var(--muted)}
+.stsel{appearance:none;border:0;border-radius:99px;padding:4px 12px;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 14%,var(--surface));cursor:pointer}
+.stsel option{color:var(--ink);background:var(--surface)}
+
+/* publis */
+.brands{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:14px}
+.bc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.bc-h{background:var(--bcol);color:#fff;padding:14px 16px;display:flex;justify-content:space-between;gap:10px;align-items:start}
+.bc-h h2{font-size:24px;font-weight:800;line-height:1.05;text-shadow:0 1px 2px rgb(0 0 0/.2)}
+.bc-h .val{font-weight:700;font-size:15px;white-space:nowrap;text-shadow:0 1px 2px rgb(0 0 0/.2)}
+.bc-b{padding:14px 16px;display:flex;flex-direction:column;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--muted)}
+.bar{height:8px;border-radius:99px;background:var(--sunk);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--st-postado);border-radius:99px}
+.prog{display:flex;justify-content:space-between;font-size:13px;font-weight:600}
+.dl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.dl li{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 0;border-top:1px solid var(--line);font-size:14px}
+.dl li .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl li.late .d{color:var(--st-gravar);font-weight:700}
+.bc-f{display:flex;gap:8px;flex-wrap:wrap;padding:0 16px 14px}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:var(--r);padding:28px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;max-width:640px}
+.empty h2{font-size:22px}
+.empty p{margin:0;color:var(--muted)}
+
+/* desempenho */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;min-width:0}
+.kpi .l{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:700}
+.kpi .v{font-family:var(--f-display);font-size:32px;font-weight:800;line-height:1.1;margin-top:4px}
+.kpi .s{font-size:13px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.panel h2{font-size:19px;font-weight:800}
+.panel .hint{font-size:13px;color:var(--muted);margin:0}
+.bars{display:flex;flex-direction:column;gap:7px}
+.br{display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr) 64px;gap:10px;align-items:center;font-size:13px}
+.br .lab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.br .track{height:16px;background:var(--sunk);border-radius:4px;overflow:hidden}
+.br .track i{display:block;height:100%;border-radius:4px}
+.br .num{text-align:right;font-weight:700}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.better{color:var(--st-postado);font-weight:700}
+.worse{color:var(--st-gravar);font-weight:700}
+
+/* diálogos */
+dialog{border:0;border-radius:14px;padding:0;background:var(--surface);color:var(--ink);width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);box-shadow:0 20px 60px rgb(0 0 0/.35)}
+dialog::backdrop{background:rgb(10 16 6/.55)}
+dialog form{display:flex;flex-direction:column}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface);z-index:1}
+.dh h2{font-size:21px;font-weight:800}
+.dt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.saved{font-size:12px;font-weight:600;color:var(--muted);min-height:1em}
+.saved.good{color:var(--st-postado)}
+.saved.bad{color:var(--danger)}
+.db{padding:16px 20px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.f{display:flex;flex-direction:column;gap:4px;grid-column:span 6;min-width:0}
+.f.h3{grid-column:span 3}.f.h2{grid-column:span 2}
+.f label,.f .lb{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+.f input,.f select,.f textarea{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--bg);width:100%;min-width:0}
+.f textarea{min-height:80px;resize:vertical}
+.sec{grid-column:span 6;font-family:var(--f-display);font-weight:800;font-size:16px;padding-top:6px;border-top:1px solid var(--line);margin-top:4px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sec small{font-family:var(--f-body);font-weight:500;font-size:12px;color:var(--muted)}
+.df{display:flex;justify-content:space-between;gap:8px;padding:14px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--surface);flex-wrap:wrap}
+.df .r{display:flex;gap:8px}
+.btn.danger{color:var(--danger);border-color:color-mix(in srgb,var(--danger) 40%,transparent)}
+.btn.danger.arm{background:var(--danger);color:#fff}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw label{width:30px;height:30px;border-radius:50%;background:var(--s);cursor:pointer;position:relative}
+.sw input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.sw label:has(input:checked){box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--ink)}
+.sw label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:4px}
+.chk{grid-column:span 6;display:flex;gap:10px;align-items:flex-start;font-weight:600;font-size:14px;cursor:pointer}
+.chk input{margin-top:3px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.calc{grid-column:span 6;font-size:13px;color:var(--muted)}
+
+/* posts publicados */
+.mc-head{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;font-size:13px;color:var(--muted)}
+.txt{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:46ch;min-width:22ch}
+.tag{display:inline-block;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:1px 7px;border-radius:4px;color:var(--st-aprovar);background:color-mix(in srgb,var(--st-aprovar) 14%,transparent);margin-left:6px;vertical-align:1px}
+.lnk{border:1px solid var(--line);border-radius:8px;padding:5px 8px;background:var(--bg);max-width:220px;font-size:13px}
+.ok{color:var(--st-postado);font-weight:700}
+.err{border:1px solid color-mix(in srgb,var(--danger) 40%,transparent);background:color-mix(in srgb,var(--danger) 8%,var(--surface));border-radius:var(--r);padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:99px;font-weight:600;font-size:14px;z-index:50;max-width:calc(100vw - 32px)}
+
+@media (max-width:1000px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:720px){
+  .cal{display:none}.cal-list{display:flex}
+  .alerts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .f.h3,.f.h2{grid-column:span 3}
+  .br{grid-template-columns:minmax(0,40%) minmax(0,1fr) 56px}
+}
+@media (max-width:420px){.kpi .v{font-size:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="band">
+  <div class="in">
+    <div class="top">
+      <div>
+        <div class="brandrow">
+          <svg class="tcvlogo" viewBox="0 0 120 120" role="img" aria-label="Logo TCV"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ff3c"/><stop offset="1" stop-color="#7fd321"/></linearGradient></defs><path d="M60 4 108 20v38c0 30-21 50-48 58C33 108 12 88 12 58V20Z" fill="#0b2a07" stroke="url(#tg)" stroke-width="6"/><path d="M60 16 96 28v30c0 22-15 38-36 45-21-7-36-23-36-45V28Z" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><circle cx="60" cy="86" r="9" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/><text x="60" y="70" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="40" letter-spacing="-1" fill="url(#tg)">TCV</text></svg>
+          <div>
+            <div class="kicker">Agenda de conteúdo</div>
+            <div class="tcvname">Agenda <b>TCV</b></div>
+            <div class="accts" role="group" aria-label="Conta"><button class="acct" type="button" data-acct="tutti" aria-pressed="true">@REDETCV</button></div>
+          </div>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn" type="button" data-act="new-brand">+ Nova publi</button>
+        <button class="btn primary" type="button" data-act="new-post">+ Novo post</button>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Seções">
+      <a href="#overview" data-tab="overview">Overview</a>
+      <a href="#agenda" data-tab="agenda">Agenda de postagem</a>
+      <a href="#gravacao" data-tab="gravacao">Agenda de gravação<span class="count" id="c-grav" hidden></span></a>
+      <a href="#longos" data-tab="longos">Vídeos longos</a>
+      <a href="#publis" data-tab="publis">Publis<span class="count" id="c-publis" hidden></span></a>
+      <a href="#desempenho" data-tab="desempenho">Desempenho</a>
+      <a href="#redes" data-tab="redes">Posts publicados</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="in">
+    <div class="note" id="note">Carregando sua agenda…</div>
+    <section class="alerts" id="alerts" aria-label="O que precisa de atenção"></section>
+    <div class="toolbar" id="toolbar"></div>
+    <section id="view"></section>
+  </div>
+</main>
+
+<dialog id="dlg-post">
+  <form id="form-post" method="dialog">
+    <div class="dh"><div class="dt"><h2 id="post-h">Novo post</h2><span class="saved" id="post-save" aria-live="polite"></span></div><button class="ic" type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="db">
+      <div class="f"><label for="f-title">Vídeo / conteúdo</label><input id="f-title" required placeholder="Ex: QUIZ CAMISA DO CORINTHIANS"></div>
+      <div class="f h2"><label for="f-date">Data</label><input id="f-date" type="date"><label class="nd"><input type="checkbox" id="f-nodate"> Sem data definida ainda</label></div>
+      <div class="f h2"><label for="f-time">Horário</label><input id="f-time" type="time"></div>
+      <div class="f h2"><label for="f-status">Andamento</label><select id="f-status"></select></div>
+      <div class="f"><span class="lb" id="f-redes-l">Redes <small style="text-transform:none;letter-spacing:0;font-weight:500">· marque todas onde vai publicar</small></span><div class="nets" id="f-redes" role="group" aria-labelledby="f-redes-l"></div></div>
+      <div class="f h3"><label for="f-formato">Formato</label><select id="f-formato"></select></div>
+      <div class="f h3"><label for="f-tipo">Agenda</label><select id="f-tipo"><option value="curto">Vídeos curtos (Agenda de postagem)</option><option value="longo">Vídeos longos</option></select></div>
+      <div class="f"><label for="f-brand">Publi</label><select id="f-brand"></select></div>
+      <div class="f"><label for="f-collab">Collab / convidado</label><input id="f-collab" placeholder="Ex: chamar collab"></div>
+      <div class="f"><label for="f-notes">Roteiro e observações</label><textarea id="f-notes" placeholder="Ideia, roteiro, briefing da marca, CTA, hashtags, cupom…"></textarea></div>
+      <div class="f"><label for="f-link">Link do post</label><input id="f-link" type="url" placeholder="https://"></div>
+      <div class="sec">Resultados <small>preencha depois de postar (print das estatísticas)</small></div>
+      <div class="f h2"><label for="m-views">Views</label><input id="m-views" type="number" min="0" inputmode="numeric"></div>
+      <div class="f h2"><label for="m-reach">Alcance</label><input id="m-reach" type="number" min="0" inputmode="numeric"></div>
+      <div class="f h2"><label for="m-likes">Curtidas</label><input id="m-likes" type="number" min="0" inputmode="numeric"></div>
+      <div class="f h2"><label for="m-comments">Comentários</label><input id="m-comments" type="number" min="0" inputmode="numeric"></div>
+      <div class="f h2"><label for="m-shares">Compartilh.</label><input id="m-shares" type="number" min="0" inputmode="numeric"></div>
+      <div class="f h2"><label for="m-saves">Salvamentos</label><input id="m-saves" type="number" min="0" inputmode="numeric"></div>
+      <div class="f h3"><label for="m-clicks">Cliques no link</label><input id="m-clicks" type="number" min="0" inputmode="numeric"></div>
+      <div class="f h3"><label for="m-sales">Vendas / cupom usado</label><input id="m-sales" type="number" min="0" inputmode="numeric"></div>
+      <div class="calc" id="m-calc"></div>
+    </div>
+    <div class="df">
+      <button class="btn danger" type="button" id="post-del">Excluir</button>
+      <div class="r"><button class="btn" type="button" id="post-dup">Duplicar</button><button class="btn primary" type="submit">Salvar</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-brand">
+  <form id="form-brand" method="dialog">
+    <div class="dh"><div class="dt"><h2 id="brand-h">Nova publi</h2><span class="saved" id="brand-save" aria-live="polite"></span></div><button class="ic" type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="db">
+      <div class="f"><label for="b-name">Marca</label><input id="b-name" required placeholder="Ex: E+ VIAGENS ESPORTIVAS"></div>
+      <div class="f"><span class="lb">Cor</span><div class="sw" id="b-colors"></div></div>
+      <div class="sec" id="b-sec">Contrato do mês</div>
+      <label class="chk"><input type="checkbox" id="b-rec"> Contrato mensal fixo: as entregas e o valor se repetem todo mês (só o pagamento é marcado mês a mês)</label>
+      <div class="f"><label for="b-deliv">Entregas contratadas no mês</label><input id="b-deliv" placeholder="Ex: 2 MENÇÕES NA LIVE // 2 FEED // 4 STORIES"></div>
+      <div class="f h3"><label for="b-value">Valor no mês (R$)</label><input id="b-value" type="number" min="0" step="0.01" inputmode="decimal"></div>
+      <div class="f h3"><label for="b-pay">Pagamento</label><select id="b-pay"></select></div>
+      <div class="f h3"><label for="b-paydate">Data do pagamento</label><input id="b-paydate" type="date"></div>
+      <div class="sec">Sobre a marca</div>
+      <div class="f h3"><label for="b-contact">Contato / agência</label><input id="b-contact" placeholder="Nome, @ ou e-mail"></div>
+      <div class="f"><label for="b-handle">@ da marca nas redes</label><input id="b-handle" placeholder="Ex: @emais.viagensesportivas @maiscorporativo (ajuda a achar os posts dela)"></div>
+      <div class="f"><label for="b-notes">Briefing e regras da marca</label><textarea id="b-notes" placeholder="O que pode e não pode falar, prazo de aprovação, link/cupom, exclusividade…"></textarea></div>
+    </div>
+    <div class="df">
+      <button class="btn danger" type="button" id="brand-del">Excluir</button>
+      <div class="r"><button class="btn primary" type="submit">Salvar</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-grav">
+  <form id="form-grav" method="dialog">
+    <div class="dh"><div class="dt"><h2 id="grav-h">Nova gravação</h2><span class="saved" id="grav-save" aria-live="polite"></span></div><button class="ic" type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="db">
+      <div class="f"><label for="g-title">Nome da gravação</label><input id="g-title" placeholder="Ex: GRAVAÇÃO DE SÁBADO NO ESTÚDIO (opcional)"></div>
+      <div class="f"><span class="lb">O que gravar <small style="text-transform:none;letter-spacing:0;font-weight:500">· um vídeo por linha, marque quando gravar</small></span><div class="gi-list" id="g-items"></div>
+        <div class="gi-bar"><button class="btn" type="button" data-gi-add>+ Adicionar vídeo</button><select id="g-pick" aria-label="Puxar post que falta gravar"></select></div></div>
+      <div class="f h2"><label for="g-date">Data</label><input id="g-date" type="date" required></div>
+      <div class="f h2"><label for="g-time">Horário</label><input id="g-time" type="time"></div>
+      <div class="f h2"><label for="g-status">Situação</label><select id="g-status"></select></div>
+      <div class="f h3"><label for="g-qty">Quantos vídeos devem sair</label><input id="g-qty" type="number" min="0" inputmode="numeric" placeholder="conta a lista se vazio"></div>
+      <div class="f h3"><label for="g-local">Local</label><input id="g-local" placeholder="Ex: casa, estúdio, estádio"></div>
+      <div class="f"><label for="g-who">Quem participa</label><input id="g-who" placeholder="Convidado, collab, editor, câmera…"></div>
+      <div class="f"><label for="g-notes">Roteiro e o que levar</label><textarea id="g-notes" placeholder="Lista de vídeos, roteiro, figurino, equipamento…"></textarea></div>
+    </div>
+    <div class="df">
+      <button class="btn danger" type="button" id="grav-del">Excluir</button>
+      <div class="r"><button class="btn primary" type="submit">Salvar</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-gav">
+  <form id="form-gav" method="dialog">
+    <div class="dh"><div class="dt"><h2 id="gav-h">Gaveta de editados</h2><span class="saved" id="gav-save" aria-live="polite"></span></div><button class="ic" type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="db">
+      <p class="calc" id="gav-info" style="margin:0"></p>
+      <div class="f h3"><label for="gv-count">Vídeos editados na pasta</label><input id="gv-count" type="number" min="0" inputmode="numeric" required></div>
+      <div class="f h3"><label for="gv-folder">Pasta no Drive</label><input id="gv-folder"></div>
+    </div>
+    <div class="df">
+      <span></span>
+      <div class="r"><button class="btn primary" type="submit">Salvar</button></div>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-day">
+  <div class="dh"><div class="dt"><h2 id="day-h">Gravações do dia</h2></div><button class="ic" type="button" data-close aria-label="Fechar">×</button></div>
+  <div class="db" style="display:flex;flex-direction:column;gap:12px"><div id="day-rot"></div><ul class="day-list" id="day-list"></ul></div>
+  <div class="df"><span></span><div class="r"><button class="btn primary" type="button" id="day-add">+ Outra gravação neste dia</button></div></div>
+</dialog>
+
+<dialog id="dlg-all">
+  <div class="dh"><div class="dt"><h2 id="all-h">Todos</h2><span class="saved">Toque num item para abrir</span></div><button class="ic" type="button" data-close aria-label="Fechar">×</button></div>
+  <div class="db" style="display:block"><ul class="all-list" id="all-list"></ul></div>
+</dialog>
+
+<dialog id="dlg-rot">
+  <form id="form-rot" method="dialog">
+    <div class="dh"><div class="dt"><h2>Rotina semanal</h2><span class="saved" id="rot-save" aria-live="polite">Aparece toda semana na Agenda de gravação · uma tarefa por linha</span></div><button class="ic" type="button" data-close aria-label="Fechar">×</button></div>
+    <div class="db" style="display:block"><div class="rot-grid" id="rot-grid"></div></div>
+    <div class="df"><span></span><div class="r"><button class="btn primary" type="submit">Salvar rotina</button></div></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+
+<script>
+const ST=[{k:'ideia',n:'Ideia'},{k:'gravar',n:'Falta gravar'},{k:'editar',n:'Falta editar'},{k:'aprovar',n:'Aprovação da marca'},{k:'aprovado',n:'Aprovado'},{k:'agendado',n:'Agendado'},{k:'postado',n:'Postado'}];
+const REDES=['Instagram','TikTok','YouTube','Kwai','Facebook','Twitch','Kick','X'];
+const FORMATOS=['Reel','Vídeo curto','Story','Feed / Carrossel','Menção na live','Live','Vídeo longo','Corte de live'];
+const PAG=[{k:'pendente',n:'A receber',c:'editar'},{k:'nota',n:'Nota emitida',c:'agendado'},{k:'pago',n:'Pago',c:'postado'}];
+const CORES=['#8b2cf5','#ef8f2a','#2360c4','#d33a2c','#1d8738','#d93f8f','#0e8f9c','#6b5b45'];
+const DOW=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+const DOW3=['dom','seg','ter','qua','qui','sex','sáb'];
+const GST=[{k:'planejada',n:'Planejada',c:'agendado'},{k:'gravada',n:'Gravada',c:'postado'},{k:'cancelada',n:'Cancelada',c:'ideia'}];
+const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const ddmm=s=>s?s.slice(8,10)+'/'+s.slice(5,7):'s/ data';
+const TODAY=iso(new Date());
+const BRL=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+const BRL2=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2,maximumFractionDigits:2});
+const NUM=new Intl.NumberFormat('pt-BR',{notation:'compact',maximumFractionDigits:1});
+const INT=new Intl.NumberFormat('pt-BR');
+const PCT=v=>v==null?'—':v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'%';
+
+let gravs=[],gav=null,editingGrav=null;
+let posts=[],brands=[],db=null,canWrite=true,loaded={p:false,b:false},unsubs=[];
+const ACCTS={tutti:{name:'@REDETCV',ig:'redetcv',folder:'@REDETCV › VÍDEOS EDITADOS',driveId:''}};
+let acct='tutti';try{const a=localStorage.getItem('agenda-acct');if(ACCTS[a])acct=a}catch(_){}
+const C=n=>acct==='tutti'?n:acct+'_'+n;
+let view='agenda',cursor=new Date(),listFilter='todos',perfBrand='todas',editingPost=null,editingBrand=null;
+cursor=new Date(cursor.getFullYear(),cursor.getMonth(),1);
+
+const brandById=id=>brands.find(b=>b.id===id);
+const stOf=k=>ST.find(s=>s.k===k)||ST[1];
+const sortPosts=a=>a.slice().sort((x,y)=>((x.date||'9999')+(x.time||'99')).localeCompare((y.date||'9999')+(y.time||'99')));
+const isLate=p=>!!p.date&&p.status!=='postado'&&p.status!=='aprovar'&&p.date<TODAY; // sem data ou esperando a marca nunca fica atrasado
+const views=p=>+(p.metrics&&p.metrics.views)||0;
+const hasMetrics=p=>views(p)>0;
+const inter=p=>{const m=p.metrics||{};return(+m.likes||0)+(+m.comments||0)+(+m.shares||0)+(+m.saves||0)};
+const eng=p=>views(p)?inter(p)/views(p)*100:null;
+const postValue=p=>{const b=brandById(p.brand);if(!b)return 0;const k=(p.date||'').slice(0,7),v=+bm(b,k).value;if(!v)return 0;return v/(posts.filter(q=>q.brand===b.id&&(q.date||'').slice(0,7)===k).length||1)};
+const sum=(a,f)=>a.reduce((t,x)=>t+f(x),0);
+const ymOf=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}`;
+const YM=()=>ymOf(cursor);
+const inMonth=p=>(p.date||'').slice(0,7)===YM();
+const mesNome=()=>MES[cursor.getMonth()];
+const isRec=(b,k=YM())=>!!(b&&b.recurring&&(!b.since||k>=b.since));
+const bm=(b,k=YM())=>{const mo=(b&&b.months&&b.months[k])||{};if(isRec(b,k))return {value:(b.fixed&&b.fixed.value)??null,deliv:(b.fixed&&b.fixed.deliv)||'',pay:mo.pay||'pendente',paydate:mo.paydate||'',rec:true};return {value:null,pay:'pendente',paydate:'',deliv:'',...mo,rec:false}};
+const defDate=()=>YM()===TODAY.slice(0,7)?TODAY:YM()+'-01';
+
+function chip(p){
+  const b=brandById(p.brand);
+  return `<button class="chip${isLate(p)?' late':''}" type="button" data-edit="${p.id}" style="--c:var(--st-${esc(p.status)})" title="${esc(stOf(p.status).n)}${b?' · '+esc(b.name):''}">${b?`<i class="dot" style="background:${esc(b.color)}"></i>`:''}${p.time?`<b>${esc(p.time)}</b>`:''}<span>${esc(p.title||'Sem título')}</span></button>`;
+}
+function stPill(k){return `<span class="pill" style="--c:var(--st-${k})">${esc(stOf(k).n)}</span>`}
+const isLongo=p=>p.tipo==='longo';
+const kindNow=()=>view==='longos'?'longo':'curto';
+const vposts=(k=kindNow())=>posts.filter(p=>k==='longo'?isLongo(p):!isLongo(p)); // curtos x longos
+function byDate(){const o={};for(const p of sortPosts(vposts())){(o[p.date]=o[p.date]||[]).push(p)}return o}
+function setNote(t){const n=$('#note');n.textContent=t;n.hidden=!t}
+function toast(t){const el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
+
+/* ---------- alertas ---------- */
+function renderAlerts(){
+  const week=addDays(TODAY,7);
+  // posts e gravações planejadas juntos (gravação vem marcada com 🎬)
+  const gv=gravs.filter(g=>g.status==='planejada').map(g=>({...g,title:gName(g),_g:true}));
+  const AP=view==='agenda'?vposts('curto'):view==='longos'?vposts('longo'):posts, GV=view==='longos'?[]:null;
+  const late=sortPosts([...AP.filter(isLate),...gv.filter(g=>g.date<TODAY)]);
+  const today=sortPosts([...AP.filter(p=>p.date===TODAY&&p.status!=='postado'),...gv.filter(g=>g.date===TODAY)]);
+  const next=sortPosts([...AP.filter(p=>p.date>TODAY&&p.date<=week&&p.status!=='postado'),...gv.filter(g=>g.date>TODAY&&g.date<=week)]);
+  const aprov=sortPosts(AP.filter(p=>p.brand&&p.status==='aprovar')); // publis esperando a marca aprovar
+  const pay=brands.filter(b=>!isRec(b)&&posts.some(p=>p.brand===b.id&&inMonth(p))&&bm(b).pay!=='pago'); // contrato mensal fixo tem recebimento padrão: não entra
+  let curKey='';
+  const list=(arr,fmt)=>arr.length?`<ul>${arr.slice(0,3).map(fmt).join('')}</ul>${arr.length>3?`<button class="more-btn" type="button" data-alert-all="${curKey}">+${arr.length-3} mais · ver todos</button>`:''}`:'';
+  const tag=p=>p._g?'🎬 Gravar: ':(isLongo(p)?'Longo · ':'')+(p.brand?'Publi · ':'');
+  const attr=p=>p._g?`data-grav-edit="${p.id}"`:`data-edit="${p.id}"`;
+  const pli=p=>`<li><button type="button" ${attr(p)}>${ddmm(p.date)} · ${tag(p)}${esc(p.title)}</button></li>`;
+  const full=p=>{const d=parse(p.date);const st=p._g?`<span class="pill" style="--c:var(--st-${gstOf(p.status).c})">${esc(gstOf(p.status).n)}</span>`:stPill(p.status);const b=!p._g&&brandById(p.brand);
+    return `<li><button type="button" ${attr(p)}><span class="ad"><b>${ddmm(p.date)}</b><span>${DOW3[d.getDay()]}${p.time?' · '+esc(p.time):''}</span></span><span class="at">${tag(p)}${esc(p.title)}<small>${p._g?esc([p.local,gQty(p)?gQty(p)+' vídeos':''].filter(Boolean).join(' · ')):esc([b?b.name:'',p.rede,p.formato].filter(Boolean).join(' · '))}</small></span>${st}</button></li>`};
+  const bfull=b=>`<li><button type="button" data-brand-edit="${b.id}"><span class="ad"><b>${esc(mesNome().slice(0,3))}</b><span>contrato</span></span><span class="at">${esc(b.name)}<small>${esc(bm(b).deliv||'')}</small></span><span class="pill" style="--c:var(--st-editar)">${bm(b).value?BRL.format(bm(b).value):'A receber'}</span></button></li>`;
+  ALL={late:{t:'Atrasados',arr:late,f:full},today:{t:'Hoje',arr:today,f:full},next:{t:'Próximos 7 dias',arr:next,f:full},aprov:{t:'Publis em aprovação',arr:aprov,f:full},pay:{t:'A receber em '+mesNome(),arr:pay,f:bfull}};
+  const box=(t,c,arr,fmt,zero,extra='')=>(curKey=Object.keys(ALL).find(k=>ALL[k].arr===arr)||'',`<div class="al" style="--c:${arr.length?c:'var(--line)'}"><h3>${t}${extra}</h3><div class="n">${arr.length}</div>${arr.length?list(arr,fmt):`<span class="zero">${zero}</span>`}</div>`);
+  const B={late:()=>box('Atrasados','var(--st-gravar)',late,pli,'Nada atrasado'),
+    today:()=>box('Hoje','var(--st-agendado)',today,p=>`<li><button type="button" ${attr(p)}>${p.time?esc(p.time)+' · ':''}${tag(p)}${esc(p.title)}</button></li>`,'Nada pendente hoje'),
+    next:()=>box('Próximos 7 dias','var(--accent)',next,pli,'Semana livre'),
+    aprov:()=>box('Publis em aprovação','var(--st-aprovar)',aprov,pli,'Nenhuma publi esperando a marca'),
+    pay:()=>box('A receber · '+mesNome().slice(0,3),'var(--st-editar)',pay,b=>`<li><button type="button" data-brand-edit="${b.id}">${esc(b.name)}${bm(b).value?' · '+BRL.format(bm(b).value):''}</button></li>`,'Tudo pago',sum(pay,b=>+bm(b).value||0)?`<span>${BRL.format(sum(pay,b=>+bm(b).value||0))}</span>`:''),
+    gav:()=>gavBox(),
+    gavL:()=>gavLBox()};
+  // cada aba mostra só os quadros que têm a ver com ela
+  const SHOW={overview:['late','today','next','aprov','gav','gavL'],agenda:['late','today','next','aprov','gav'],longos:['late','today','next','aprov','gavL'],publis:['pay']};
+  $('#alerts').innerHTML=(SHOW[view]||[]).map(k=>B[k]()).join('');
+  renderAll();
+}
+let ALL={},allOpen=null;
+function renderAll(){
+  if(!allOpen||!$('#dlg-all').open)return;
+  const a=ALL[allOpen]; if(!a)return;
+  $('#all-h').textContent=`${a.t} · ${a.arr.length}`;
+  $('#all-list').innerHTML=a.arr.length?a.arr.map(a.f).join(''):'<li class="muted" style="padding:14px 4px">Nada aqui agora.</li>';
+}
+function openAll(k){allOpen=k;$('#dlg-all').showModal();renderAll()}
+
+/* ---------- gaveta de editados ---------- */
+function gavStats(){
+  const n=new Date(), last=iso(new Date(n.getFullYear(),n.getMonth()+1,0));
+  const need=vposts('curto').filter(p=>p.date>=TODAY&&p.date<=last&&p.status!=='postado').length;
+  const days=parse(last).getDate()-parse(TODAY).getDate()+1;
+  const c=gav&&gav.count!=null?+gav.count:null;
+  return {c,need,days,mes:MES[n.getMonth()]};
+}
+/* contagem automática no Google Drive: todos os vídeos dentro da pasta (e subpastas) */
+const GDRIVE='Google Drive';
+const drv={state:{},err:{},tried:{}};
+const weekKey=()=>{const d=parse(TODAY);d.setDate(d.getDate()-((d.getDay()+6)%7));return iso(d)}; // segunda da semana
+async function driveCount(force){
+  const a=acct, folderId=ACCTS[a].driveId;
+  if(!db||!folderId||drv.state[a]==='loading')return;
+  if(!force&&(drv.tried[a]||(gav&&gav.source==='drive'&&gav.at&&Date.now()-Date.parse(gav.at)<6*3600e3)))return;
+  drv.tried[a]=true;drv.state[a]='loading';drv.err[a]=null;render();
+  try{
+    if(!mcp) mcp=window.claude&&window.claude.use?await window.claude.use('mcp'):null;
+    if(!mcp) throw {code:'no_mcp'};
+    const ids=new Set();let token='',pages=0;
+    do{
+      const input={query:`'${folderId}' in ancestors and mimeType contains 'video/' and trashed = false`,pageSize:100,excludeContentSnippets:true};
+      if(token)input.pageToken=token;
+      const r=await mcp.callTool(GDRIVE,'search_files',input,{cache:false});
+      const pl=r&&r.payload||{};
+      for(const f of (pl.files||[]))ids.add(f.id);
+      token=pl.nextPageToken||'';pages++;
+    }while(token&&pages<40);
+    if(a!==acct){drv.state[a]=null;return}
+    const count=ids.size, hist={...((gav&&gav.hist)||{})}, wk=weekKey();
+    if(hist[wk]==null)hist[wk]=count;
+    const keep=Object.keys(hist).sort().slice(-12);for(const k of Object.keys(hist))if(!keep.includes(k))delete hist[k];
+    if(canWrite)await db.collection(C('config')).doc('gaveta').set({count,source:'drive',folder:ACCTS[a].folder,folderId,at:new Date().toISOString(),hist});
+    else gav={...(gav||{}),count,source:'drive',at:new Date().toISOString(),hist};
+    drv.state[a]='ok';
+  }catch(e){drv.state[a]='error';drv.err[a]=e||{}}
+  render();if($('#dlg-gav').open)openGav();
+}
+/* gaveta de vídeos longos editados (configure a pasta do Drive aqui) */
+const GAVL={};
+let gavL=null;const drvL={state:null,err:null,tried:{}};
+async function countDriveVideos(folderId){
+  if(!mcp) mcp=window.claude&&window.claude.use?await window.claude.use('mcp'):null;
+  if(!mcp) throw {code:'no_mcp'};
+  const ids=new Set();let token='',pages=0;
+  do{
+    const input={query:`'${folderId}' in ancestors and mimeType contains 'video/' and trashed = false`,pageSize:100,excludeContentSnippets:true};
+    if(token)input.pageToken=token;
+    const r=await mcp.callTool(GDRIVE,'search_files',input,{cache:false});
+    const pl=r&&r.payload||{};
+    for(const f of (pl.files||[]))ids.add(f.id);
+    token=pl.nextPageToken||'';pages++;
+  }while(token&&pages<40);
+  return ids.size;
+}
+async function driveCountL(force){
+  const a=acct, cfg=GAVL[a];
+  if(!db||!cfg||drvL.state==='loading')return;
+  if(!force&&(drvL.tried[a]||(gavL&&gavL.at&&Date.now()-Date.parse(gavL.at)<6*3600e3)))return;
+  drvL.tried[a]=true;drvL.state='loading';drvL.err=null;render();
+  try{
+    const count=await countDriveVideos(cfg.id);
+    if(a!==acct){drvL.state=null;return}
+    const hist={...((gavL&&gavL.hist)||{})}, wk=weekKey(); if(hist[wk]==null)hist[wk]=count;
+    const keep=Object.keys(hist).sort().slice(-12);for(const k of Object.keys(hist))if(!keep.includes(k))delete hist[k];
+    if(canWrite)await db.collection(C('config')).doc('gavetaLonga').set({count,source:'drive',folder:cfg.folder,folderId:cfg.id,at:new Date().toISOString(),hist});
+    else gavL={...(gavL||{}),count,at:new Date().toISOString(),hist};
+    drvL.state='ok';
+  }catch(e){drvL.state='error';drvL.err=e||{}}
+  render();
+}
+function gavLBox(){
+  const cfg=GAVL[acct];
+  if(!cfg)return `<div class="al" style="--c:var(--line)"><h3>Gaveta de vídeos longos</h3><div class="n">—</div><span class="zero">Pasta do Drive ainda não configurada</span></div>`;
+  const c=gavL&&gavL.count!=null?+gavL.count:null;
+  const at=gavL&&gavL.at?new Date(gavL.at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  const wk=gavL&&gavL.hist&&gavL.hist[weekKey()], d=c!=null&&wk!=null?c-wk:0;
+  const st=drvL.state, e=drvL.err||{};
+  const msg=st==='loading'?'contando no Drive…':st==='error'?(({no_mcp:'Drive só conta com a página aberta no claude.ai',server_not_connected:'Google Drive não conectado no claude.ai',needs_reauth:'reconecte o Google Drive no claude.ai'})[e.code]||'o Drive não respondeu agora'):'';
+  const col=c==null?'var(--line)':c>0?'var(--st-postado)':'var(--st-gravar)';
+  return `<div class="al gav" role="button" tabindex="0" data-act="gavL-drive" title="Toque para contar de novo no Drive" style="--c:${col}"><h3>Gaveta de vídeos longos</h3><div class="n">${c==null?'—':c}</div>`+
+    `<span class="sub">${c==null?'contando os vídeos no Drive':c===1?'vídeo longo pronto':'vídeos longos prontos'}</span>`+
+    (wk!=null&&d!==0?`<span class="sub">na segunda eram ${wk} · ${d<0?`<span class="better">${-d} usado${-d===1?'':'s'}</span>`:`<span>+${d} novo${d===1?'':'s'}</span>`} na semana</span>`:'')+
+    `<span class="more">${esc(cfg.folder)}${at?' · '+at:''}</span>`+
+    (msg?`<span class="more">${esc(msg)}</span>`:'')+
+    `<a class="more" href="https://drive.google.com/drive/folders/${cfg.id}" target="_blank" rel="noopener" style="color:inherit">abrir pasta ↗</a></div>`;
+}
+function driveMsg(){
+  const st=drv.state[acct], e=drv.err[acct]||{};
+  if(st==='loading')return 'contando no Drive…';
+  if(st==='error')return ({no_mcp:'Drive só conta com a página aberta no claude.ai',server_not_connected:'Google Drive não conectado no claude.ai',needs_reauth:'reconecte o Google Drive no claude.ai',approval_required:'toque em Atualizar do Drive e permita',not_in_manifest:'sem permissão para ler o Drive'})[e.code]||'o Drive não respondeu agora';
+  return '';
+}
+function gavBox(){
+  const {c,need,days,mes}=gavStats();
+  const at=gav&&gav.at?new Date(gav.at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  const col=c==null?'var(--line)':c>=need&&c>0?'var(--st-postado)':'var(--st-gravar)';
+  let sub;
+  if(c==null) sub='<span class="zero">Toque para informar quantos vídeos editados tem no Drive</span>';
+  else{
+    const bal=c-need;
+    sub=`<span class="sub">${c===1?'vídeo pronto':'vídeos prontos'} · faltam <b>${days}</b> dia${days===1?'':'s'} em ${mes}</span>`+
+      `<span class="sub">${need} post${need===1?'':'s'} marcado${need===1?'':'s'} até o fim do mês${need?` · ${bal>=0?`<span class="better">sobra${bal===1?'':'m'} ${bal}</span>`:`<span class="worse">falta${-bal===1?'':'m'} ${-bal}</span>`}`:''}</span>`+
+      (()=>{const wk=gav&&gav.hist&&gav.hist[weekKey()];const d=wk!=null?c-wk:0;return wk!=null&&d!==0?`<span class="sub">na segunda eram ${wk} · ${d<0?`<span class="better">${-d} usado${-d===1?'':'s'}</span>`:`<span>+${d} novo${d===1?'':'s'}</span>`} na semana</span>`:''})()+
+      (at?`<span class="more">${gav.source==='drive'?'contado no Drive':'contagem manual'} · ${at}</span>`:'');
+  }
+  const dm=driveMsg(); if(dm)sub+=`<span class="more">${esc(dm)}</span>`;
+  return `<div class="al gav" role="button" tabindex="0" data-act="gav-edit" style="--c:${col}"><h3>Gaveta de editados</h3><div class="n">${c==null?'—':c}</div>${sub}</div>`;
+}
+function openGav(){
+  const {c}=gavStats();
+  $('#gav-h').textContent='Gaveta de editados · '+ACCTS[acct].name;
+  $('#gv-count').value=c==null?'':c;
+  $('#gv-folder').value=(gav&&gav.folder)||ACCTS[acct].folder;
+  $('#gav-info').innerHTML=ACCTS[acct].driveId?`A agenda conta sozinha os vídeos da pasta <b>${esc(ACCTS[acct].folder)}</b> no Google Drive (com as subpastas) toda vez que você abre a página, e guarda quantos tinha na segunda de cada semana. Tirou um vídeo da pasta, o número diminui. ${gav&&gav.source==='drive'&&gav.at?'Última contagem: '+new Date(gav.at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'.':''} ${esc(driveMsg())}<br><button class="btn primary" type="button" data-act="gav-drive" style="margin-top:8px"${drv.state[acct]==='loading'?' disabled':''}>Atualizar do Drive agora</button> <a class="btn" href="https://drive.google.com/drive/folders/${ACCTS[acct].driveId}" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block;text-decoration:none;color:inherit">Abrir a pasta</a><br><span style="display:block;margin-top:10px">Se precisar, dá para corrigir o número à mão aqui embaixo.</span>`:`Informe aqui embaixo quantos vídeos editados estão prontos na pasta. A agenda compara com os posts marcados até o fim do mês.`;
+  saveMsg('gav','');
+  $('#dlg-gav').showModal();
+}
+$('#form-gav').addEventListener('submit',async e=>{
+  e.preventDefault(); if(!guard())return;
+  const v=$('#gv-count').value.trim(); if(v===''){saveMsg('gav','Informe a quantidade','bad');return}
+  try{await db.collection(C('config')).doc('gaveta').set({count:Math.max(0,Math.round(+v)),folder:$('#gv-folder').value.trim()||ACCTS[acct].folder,source:'manual',at:new Date().toISOString(),hist:(gav&&gav.hist)||{}});$('#dlg-gav').close();toast('Gaveta atualizada')}
+  catch(err){saveMsg('gav','Não salvou. Tente de novo.','bad')}
+});
+
+/* ---------- agenda de gravação ---------- */
+const gstOf=k=>GST.find(s=>s.k===k)||GST[0];
+const gLate=g=>g.status==='planejada'&&g.date<TODAY;
+const gItems=g=>(g.items||[]).filter(i=>i&&String(i.t||'').trim());
+const gName=g=>String(g.title||'').trim()||gItems(g).map(i=>i.t).join(' + ')||'Gravação';
+const gQty=g=>+g.qty||gItems(g).length;
+let dayOpen=null;
+function gSelect(g){const s=gstOf(g.status);return `<select class="stsel" data-gstatus="${g.id}" style="--c:var(--st-${s.c})" aria-label="Situação de ${esc(gName(g))}"${canWrite?'':' disabled'}>${GST.map(x=>`<option value="${x.k}"${x.k===s.k?' selected':''}>${x.n.toUpperCase()}</option>`).join('')}</select>`}
+function renderGrav(){
+  const mes=mesNome(), y=cursor.getFullYear(), m=cursor.getMonth();
+  const list=gravs.filter(g=>(g.date||'').slice(0,7)===YM()).sort((a,b)=>((a.date||'')+(a.time||'99')).localeCompare((b.date||'')+(b.time||'99')));
+  const planned=list.filter(g=>g.status==='planejada'), done=list.filter(g=>g.status==='gravada');
+  const qty=a=>sum(a,g=>gQty(g));
+  const late=gravs.filter(gLate).sort((a,b)=>a.date.localeCompare(b.date));
+  const rows=list.map(g=>{const d=parse(g.date);return `<tr class="${g.date===TODAY?'today':''}${gLate(g)?' late':''}"><td class="wd">${DOW[d.getDay()]}</td><td class="num">${ddmm(g.date)}${g.time?`<div class="muted" style="font-size:12px">${esc(g.time)}</div>`:''}</td><td><button class="link" type="button" data-grav-edit="${g.id}">${esc(gName(g))}</button>${g.who?` <span class="muted">· ${esc(g.who)}</span>`:''}</td><td class="muted">${esc(g.local||'—')}</td><td class="num">${gQty(g)?INT.format(gQty(g)):'—'}${gItems(g).length?`<div class="muted" style="font-size:12px">${gItems(g).filter(i=>i.done).length}/${gItems(g).length} gravados</div>`:''}</td><td>${gSelect(g)}</td><td>${canWrite?`<button class="xdel" type="button" data-gdel="${g.id}" aria-label="Excluir gravação ${esc(gName(g))}">Excluir</button>`:''}</td></tr>`}).join('');
+  // calendário do mês
+  const gd={};for(const g of list)(gd[g.date]=gd[g.date]||[]).push(g);
+  const off=(new Date(y,m,1).getDay()+6)%7, lastD=new Date(y,m+1,0).getDate(), cells=Math.ceil((off+lastD)/7)*7;
+  let cal='<div class="gcal" role="grid" aria-label="Calendário de gravação">'+['seg','ter','qua','qui','sex','sáb','dom'].map(d=>`<div class="gw">${d}</div>`).join('');
+  for(let i=0;i<cells;i++){
+    const d=new Date(y,m,1-off+i),s=iso(d);
+    if(d.getMonth()!==m){cal+='<div class="gsq out" aria-hidden="true"></div>';continue}
+    const items=gd[s]||[], g=items.find(x=>x.status!=='cancelada')||items[0], rt=rotDia(s);
+    const cls=(s===TODAY?' today':'')+(s<TODAY?' past':'')+(g?' has':'')+(rt.length?' rot':'')+(items.some(gLate)?' late':'');
+    const rtHtml=rt.map(x=>`<span class="rt">${esc(x)}</span>`).join('');
+    const lab=`${DOW[d.getDay()]} ${ddmm(s)}`+(items.length?': '+items.map(x=>gName(x)).join(', '):', sem gravação');
+    const qty=sum(items.filter(x=>x.status!=='cancelada'),x=>gQty(x));
+    cal+=g?`<button class="gsq${cls}" type="button" data-gday="${s}" style="--c:var(--st-${gstOf(g.status).c})" aria-label="${esc(lab)}"><span class="gn">${d.getDate()}</span>${rtHtml}<span class="gt">${esc(items.map(x=>gName(x)).join(' + '))}</span>${qty||items.length>1?`<span class="gq">${qty?qty+' vídeo'+(qty===1?'':'s'):''}${items.length>1?(qty?' · ':'')+items.length+' gravações':''}</span>`:''}</button>`
+      :rt.length?`<button class="gsq${cls}" type="button" data-gday="${s}" aria-label="${esc(lab)}. Rotina: ${esc(rt.join(', '))}"><span class="gn">${d.getDate()}</span>${rtHtml}</button>`
+      :`<button class="gsq${cls}" type="button" data-gnew="${s}" aria-label="${esc(lab)}. Marcar gravação"><span class="gn">${d.getDate()}</span><span class="gplus" aria-hidden="true">+</span></button>`;
+  }
+  cal+='</div>';
+  const legend=`<div class="legend"><span style="--c:var(--rot)"><i></i>Rotina semanal</span>${GST.map(x=>`<span style="--c:var(--st-${x.c})"><i></i>${x.n}</span>`).join('')}<span>Toque num dia vazio para marcar · toque num dia colorido para ver, editar ou pôr mais gravações nele</span></div>`;
+  const toRec=sortPosts(posts.filter(p=>p.status==='gravar'&&(inMonth(p)||!p.date)));
+  const head=`<div class="mc-head"><span><b style="color:var(--ink)">${list.length}</b> gravaç${list.length===1?'ão':'ões'} em ${mes}</span><span><b style="color:var(--ink)">${done.length}</b> feita${done.length===1?'':'s'}${qty(done)?` · ${qty(done)} vídeos`:''}</span><span><b style="color:var(--ink)">${planned.length}</b> planejada${planned.length===1?'':'s'}${qty(planned)?` · ${qty(planned)} vídeos`:''}</span></div>`;
+  const lateHtml=late.length?`<div class="err"><span><b>${late.length} gravaç${late.length===1?'ão passou':'ões passaram'} da data</b> sem marcar como gravada: ${late.slice(0,4).map(g=>`<button class="link" type="button" data-grav-edit="${g.id}">${ddmm(g.date)} · ${esc(gName(g))}</button>`).join(', ')}</span></div>`:'';
+  const table=list.length?`<h2 class="gtitle">Gravações de ${mes}</h2><div class="tw"><table><thead><tr><th>Dia</th><th class="num">Data</th><th>O que gravar</th><th>Local</th><th class="num">Vídeos</th><th>Situação</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'';
+  const recHtml=toRec.length?`<div class="panel"><h2>Posts de ${mes} que ainda faltam gravar</h2><p class="hint">Estão como Falta gravar na agenda de postagem. Use para montar a próxima gravação.</p><ul class="dl">${toRec.map(p=>`<li class="${isLate(p)?'late':''}"><span class="d num">${ddmm(p.date)}</span><button class="link t" type="button" data-edit="${p.id}">${esc(p.title)}</button>${p.brand&&brandById(p.brand)?`<span class="pill" style="--c:${esc(brandById(p.brand).color)}">${esc(brandById(p.brand).name)}</span>`:'<span></span>'}</li>`).join('')}</ul></div>`:'';
+  $('#view').innerHTML=head+lateHtml+legend+cal+table+recHtml;
+}
+function openGrav(id,preset={}){
+  const g=id?gravs.find(x=>x.id===id):null; if(id&&!g)return;
+  editingGrav=g?g.id:null;
+  const d=g||{title:'',date:preset.date||defDate(),time:'',status:'planejada',qty:'',local:'',who:'',notes:'',items:[]};
+  $('#grav-h').textContent=g?'Editar gravação':'Nova gravação';
+  $('#g-title').value=d.title||'';$('#g-date').value=d.date||'';$('#g-time').value=d.time||'';
+  $('#g-status').innerHTML=opt(GST,d.status);$('#g-qty').value=d.qty??'';$('#g-local').value=d.local||'';$('#g-who').value=d.who||'';$('#g-notes').value=d.notes||'';
+  renderGItems(gItems(d).length?gItems(d):[{t:'',done:false}]);
+  $('#grav-del').hidden=!g;clearTimeout(AS.grav.timer);AS.grav.timer=null;saveMsg('grav',g?'Tudo salvo · alterações salvam sozinhas':'Salva sozinho quando tiver um vídeo (ou o nome) e a data');disarm($('#grav-del'));
+  $('#dlg-grav').showModal();
+}
+function renderGItems(arr){
+  $('#g-items').innerHTML=arr.map((i,n)=>`<div class="gi${i.done?' done':''}"${i.pid?` data-pid="${esc(i.pid)}"`:''}><input type="checkbox" class="gi-done"${i.done?' checked':''} aria-label="Gravado"><input class="gi-t" value="${esc(i.t||'')}" placeholder="Ex: Quiz camisa do Corinthians" aria-label="Vídeo ${n+1}"><button class="gi-x" type="button" data-gi-del aria-label="Tirar este vídeo">×</button></div>`).join('');
+  const used=new Set(arr.map(i=>i.pid).filter(Boolean));
+  const pend=sortPosts(posts.filter(p=>p.status==='gravar'&&!used.has(p.id)&&(!p.date||p.date>=addDays(TODAY,-30))));
+  $('#g-pick').innerHTML=`<option value="">Puxar post que falta gravar…</option>`+pend.map(p=>`<option value="${p.id}">${ddmm(p.date)} · ${esc(p.title.slice(0,60))}</option>`).join('');
+  $('#g-pick').hidden=!pend.length;
+}
+function readGItems(){return [...document.querySelectorAll('#g-items .gi')].map(r=>({t:r.querySelector('.gi-t').value.trim(),done:r.querySelector('.gi-done').checked,...(r.dataset.pid?{pid:r.dataset.pid}:{})})).filter(i=>i.t)}
+function addGItem(item){const cur=[...document.querySelectorAll('#g-items .gi')].map(r=>({t:r.querySelector('.gi-t').value,done:r.querySelector('.gi-done').checked,pid:r.dataset.pid}));const keep=cur.filter(i=>i.t.trim());renderGItems([...keep,item]);const ins=document.querySelectorAll('#g-items .gi-t');if(!item.t)ins[ins.length-1].focus();queueSave('grav')}
+let dayKind='grav';
+let rotina=null; // {dias:{'1':['...'],...}} — vale para as duas contas, toda semana
+const ROT_ORDER=[1,2,3,4,5,6,0];
+const rotDia=s=>{const d=parse(s).getDay();return ((rotina&&rotina.dias&&rotina.dias[d])||[]).filter(x=>String(x).trim())};
+function openRot(){
+  $('#rot-grid').innerHTML=ROT_ORDER.map(d=>`<div class="f"><label for="rot-${d}">${DOW[d]}</label><textarea id="rot-${d}" placeholder="Ex: Gravar reacts">${esc(((rotina&&rotina.dias&&rotina.dias[d])||[]).join('\n'))}</textarea></div>`).join('');
+  $('#dlg-rot').showModal();
+}
+$('#form-rot').addEventListener('submit',async e=>{
+  e.preventDefault(); if(!guard())return;
+  const dias={};for(const d of ROT_ORDER){dias[d]=$('#rot-'+d).value.split('\n').map(x=>x.trim()).filter(Boolean)}
+  try{await db.collection('rotina').doc('semana').set({dias,updatedAt:new Date().toISOString()});$('#dlg-rot').close();toast('Rotina salva')}catch(err){fail(err)}
+});
+function openDay(s,kind='grav'){
+  dayOpen=s;dayKind=kind;const d=parse(s);
+  $('#day-h').textContent=`${kind==='post'?'Posts':'Gravações'} de ${DOW[d.getDay()]} ${ddmm(s)}`;
+  $('#day-add').textContent=kind==='post'?'+ Outro post neste dia':'+ Outra gravação neste dia';
+  renderDay();$('#dlg-day').showModal();
+}
+function renderDay(){
+  if(!dayOpen)return;
+  if(dayKind==='post'){
+    $('#day-rot').innerHTML='';
+    const ps=sortPosts(vposts().filter(p=>p.date===dayOpen));
+    if(!ps.length&&$('#dlg-day').open){$('#dlg-day').close();return}
+    $('#day-list').innerHTML=ps.map(p=>{const b=brandById(p.brand);return `<li style="--c:var(--st-${esc(p.status)})"><button class="link dlt" type="button" data-edit="${p.id}" style="text-align:left"><span>${p.time?esc(p.time)+' · ':''}${b?esc(b.name)+' · ':''}${esc(p.title)}</span><small>${esc(stOf(p.status).n)}${isLate(p)?' · atrasado':''}${p.rede?' · '+esc(p.rede):''}${p.formato?' · '+esc(p.formato):''}</small></button>${canWrite?`<button class="xdel" type="button" data-pdel="${p.id}">Excluir</button>`:''}</li>`}).join('');
+    return;
+  }
+  const items=gravs.filter(g=>g.date===dayOpen).sort((a,b)=>(a.time||'99').localeCompare(b.time||'99'));
+  const rt=rotDia(dayOpen);
+  if(!items.length&&!rt.length&&$('#dlg-day').open){$('#dlg-day').close();return}
+  $('#day-rot').innerHTML=rt.length?`<div class="rot-box"><h3><span>🔁 Rotina de ${DOW[parse(dayOpen).getDay()]}</span><button class="btn" type="button" data-act="rotina" style="padding:4px 10px;font-size:12px">Editar rotina</button></h3><ul>${rt.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:'';
+  $('#day-list').innerHTML=items.map(g=>{const it=gItems(g);return `<li style="--c:var(--st-${gstOf(g.status).c})"><button class="link dlt" type="button" data-grav-edit="${g.id}" style="text-align:left"><span>${g.time?esc(g.time)+' · ':''}${esc(gName(g))}</span><small>${esc(gstOf(g.status).n)}${gQty(g)?' · '+gQty(g)+' vídeo'+(gQty(g)===1?'':'s'):''}${it.length?' · '+it.filter(i=>i.done).length+'/'+it.length+' gravados':''}${g.local?' · '+esc(g.local):''}</small></button>${canWrite?`<button class="xdel" type="button" data-gdel="${g.id}">Excluir</button>`:''}</li>`}).join('');
+}
+$('#dlg-day').addEventListener('close',()=>{dayOpen=null});
+$('#day-add').addEventListener('click',()=>{const s=dayOpen,k=dayKind;$('#dlg-day').close();if(k==='post')openPost(null,{date:s});else openGrav(null,{date:s})});
+$('#g-items').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.classList.contains('gi-t')){e.preventDefault();addGItem({t:'',done:false})}});
+$('#g-items').addEventListener('change',e=>{if(e.target.classList.contains('gi-done'))e.target.closest('.gi').classList.toggle('done',e.target.checked)});
+$('#form-grav').addEventListener('click',e=>{
+  if(e.target.closest('[data-gi-add]')){addGItem({t:'',done:false});return}
+  const x=e.target.closest('[data-gi-del]');if(x){x.closest('.gi').remove();if(!document.querySelector('#g-items .gi'))renderGItems([{t:'',done:false}]);queueSave('grav')}
+});
+$('#g-pick').addEventListener('change',e=>{const p=posts.find(q=>q.id===e.target.value);if(p)addGItem({t:p.title,done:false,pid:p.id})});
+function gravData(){const q=$('#g-qty').value.trim();return {items:readGItems(),title:$('#g-title').value.trim(),date:$('#g-date').value,time:$('#g-time').value,status:$('#g-status').value,qty:q===''?null:Number(q),local:$('#g-local').value.trim(),who:$('#g-who').value.trim(),notes:$('#g-notes').value,updatedAt:new Date().toISOString()}}
+
+/* ---------- barra ---------- */
+function renderToolbar(){
+  const t=$('#toolbar');
+  const month=`<div class="month"><button class="ic" type="button" data-act="prev" aria-label="Mês anterior">‹</button><h2>${MES[cursor.getMonth()]} ${cursor.getFullYear()}</h2><button class="ic" type="button" data-act="next" aria-label="Próximo mês">›</button><button class="btn" type="button" data-act="today">Mês atual</button></div>`;
+  const seg=(attr,cur,opts)=>`<div class="seg" role="group">${opts.map(([k,n])=>`<button type="button" ${attr}="${k}" aria-pressed="${String(cur)===String(k)}">${n}</button>`).join('')}</div>`;
+  const legend=`<div class="legend">${ST.map(s=>`<span style="--c:var(--st-${s.k})"><i></i>${s.n}</span>`).join('')}</div>`;
+  if(view==='agenda'||view==='longos') t.innerHTML=month+`<div class="actions">${seg('data-pmode',pmode,[['cal','Calendário'],['lista','Lista']])}${pmode==='lista'?seg('data-filter',listFilter,[['todos','Todos os dias'],['publis','Só publis'],['pendentes','Pendentes']]):''}</div>`+(pmode==='cal'?legend:'');
+  else if(view==='gravacao') t.innerHTML=month+`<div class="actions"><button class="btn" type="button" data-act="rotina">🔁 Rotina semanal</button><button class="btn primary" type="button" data-act="new-grav">+ Nova gravação</button></div>`;
+  else if(view==='publis') t.innerHTML=month+`<button class="btn primary" type="button" data-act="new-brand">+ Nova publi</button>`;
+  else if(view==='redes') t.innerHTML=month+`<div class="actions">${seg('data-mcnet',mc.net,[['instagram','Instagram'],['tiktok','TikTok']])}${seg('data-mcfilter',mc.filter,[['todos','Todos'],['publi','Parecem publi'],['soltos','Sem vínculo']])}<button class="btn" type="button" data-act="mc-refresh">Atualizar</button></div>`;
+  else if(view==='overview') t.innerHTML='';
+  else t.innerHTML=month+`<select id="perf-brand" aria-label="Filtrar marca" style="border:1px solid var(--line);border-radius:99px;padding:7px 12px;background:var(--surface)"><option value="todas">Todas as marcas</option>${brands.map(b=>`<option value="${b.id}"${perfBrand===b.id?' selected':''}>${esc(b.name)}</option>`).join('')}</select>`;
+}
+
+/* ---------- agenda ---------- */
+function undatedHtml(){
+  const u=sortPosts((view==='overview'?posts:vposts()).filter(p=>!p.date&&p.status!=='postado'));
+  if(!u.length)return '';
+  return `<div class="nodate"><h2>Sem data definida · ${u.length}</h2><p class="muted" style="margin:0;font-size:13px">Não entram como atrasados. Quando souber a data, abra e coloque.</p><ul>${u.map(p=>{const b=brandById(p.brand);return `<li><button type="button" data-edit="${p.id}" style="--c:${b?esc(b.color):'var(--st-'+esc(p.status)+')'}">${b?esc(b.name)+' · ':''}${esc(p.title)}</button></li>`}).join('')}</ul></div>`;
+}
+function renderOverview(){
+  const u=undatedHtml();
+  $('#view').innerHTML=u||'<p class="muted" style="margin:0">Tudo o que precisa de atenção nas duas agendas fica aqui em cima. Toque num item para abrir.</p>';
+}
+let pmode='cal';try{const m=localStorage.getItem('agenda-pmode');if(m==='lista'||m==='cal')pmode=m}catch(_){}
+function renderAgenda(){
+  if(pmode==='lista'){renderLista();return}
+  const y=cursor.getFullYear(),m=cursor.getMonth();
+  const off=(new Date(y,m,1).getDay()+6)%7, last=new Date(y,m+1,0).getDate();
+  const cells=Math.ceil((off+last)/7)*7, g=byDate();
+  let h='<div class="gcal" role="grid" aria-label="Calendário de postagem">'+['seg','ter','qua','qui','sex','sáb','dom'].map(d=>`<div class="gw">${d}</div>`).join('');
+  for(let i=0;i<cells;i++){
+    const d=new Date(y,m,1-off+i),s=iso(d);
+    if(d.getMonth()!==m){h+='<div class="gsq psq out" aria-hidden="true"></div>';continue}
+    const items=g[s]||[], cls=(s===TODAY?' today':'')+(s<TODAY?' past':'')+(items.length?' has':'')+(items.some(isLate)?' late':'');
+    const lab=`${DOW[d.getDay()]} ${ddmm(s)}: `+(items.length?items.length+' post'+(items.length===1?'':'s'):'nada marcado');
+    const lines=items.slice(0,3).map(p=>{const b=brandById(p.brand);return `<span class="pl${isLate(p)?' late':''}" style="--c:var(--st-${esc(p.status)})">${p.time?esc(p.time)+' ':''}${b?'● ':''}${esc(p.title)}</span>`}).join('');
+    h+=items.length?`<button class="gsq psq${cls}" type="button" data-pday="${s}" aria-label="${esc(lab)}"><span class="gn">${d.getDate()}</span>${lines}${items.length>3?`<span class="pmore">+${items.length-3} mais</span>`:''}<span class="pdots">${items.map(p=>`<i style="--c:var(--st-${esc(p.status)})"></i>`).join('')}</span></button>`
+      :`<button class="gsq psq${cls}" type="button" data-new="${s}" aria-label="${esc(lab)}. Planejar post"><span class="gn">${d.getDate()}</span><span class="gplus" aria-hidden="true">+</span></button>`;
+  }
+  $('#view').innerHTML=undatedHtml()+h+'</div>';
+}
+
+/* ---------- lista ---------- */
+function stSelect(p){return `<select class="stsel" data-status="${p.id}" style="--c:var(--st-${esc(p.status)})" aria-label="Andamento de ${esc(p.title)}"${canWrite?'':' disabled'}>${ST.map(s=>`<option value="${s.k}"${s.k===p.status?' selected':''}>${s.n.toUpperCase()}</option>`).join('')}</select>`}
+function renderLista(){
+  const y=cursor.getFullYear(),m=cursor.getMonth(),last=new Date(y,m+1,0).getDate(),g=byDate();
+  const off=(new Date(y,m,1).getDay()+6)%7;
+  let rows='';
+  for(let i=1;i<=last;i++){
+    const d=new Date(y,m,i),s=iso(d),wk=Math.floor((off+i-1)/7)%2?' wk1':'';
+    let items=g[s]||[];
+    if(listFilter==='publis') items=items.filter(p=>p.brand);
+    if(listFilter==='pendentes') items=items.filter(p=>p.status!=='postado');
+    const cls=(s===TODAY?' today':'')+wk;
+    if(!items.length){ if(listFilter==='todos') rows+=`<tr class="${cls}"><td class="wd">${DOW[d.getDay()]}</td><td class="num">${ddmm(s)}</td><td colspan="5"><button class="add" type="button" data-new="${s}">+ planejar</button></td></tr>`; continue;}
+    for(const p of items){
+      const b=brandById(p.brand);
+      rows+=`<tr class="${cls}${isLate(p)?' late':''}"><td class="wd">${DOW[d.getDay()]}</td><td class="num">${ddmm(s)}</td><td><button class="link" type="button" data-edit="${p.id}">${esc(p.title)}</button>${p.time?` <span class="muted">(${esc(p.time)})</span>`:''}${p.collab?` <span class="muted">· ${esc(p.collab)}</span>`:''}</td><td class="muted">${esc([p.rede,p.formato].filter(Boolean).join(' · '))||'—'}</td><td>${b?`<span class="pill" style="--c:${esc(b.color)}"><i class="dot" style="background:${esc(b.color)}"></i>${esc(b.name)}</span>`:'<span class="muted">—</span>'}</td><td>${stSelect(p)}</td><td>${canWrite?`<button class="xdel" type="button" data-pdel="${p.id}" aria-label="Excluir post ${esc(p.title)}">Excluir</button>`:''}</td></tr>`;
+    }
+  }
+  if(!rows) rows=`<tr><td colspan="7" class="muted" style="padding:20px">Nada com esse filtro em ${MES[m]}.</td></tr>`;
+  $('#view').innerHTML=undatedHtml()+`<div class="tw"><table><thead><tr><th>Semana</th><th class="num">Data</th><th>Vídeo</th><th>Rede · formato</th><th>Publi</th><th>Andamento</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+/* ---------- publis ---------- */
+function renderPublis(){
+  const k=YM(), mes=mesNome();
+  if(!brands.length){
+    $('#view').innerHTML=`<div class="empty"><h2>Nenhuma publi cadastrada</h2><p>Cadastre a marca com o que foi contratado no mês (ex: 2 menções na live, 2 feed, 4 stories), o valor e o pagamento. Depois crie cada entrega com a data: ela aparece na agenda com a cor da marca e entra no controle de prazo e de resultados.</p><button class="btn primary" type="button" data-act="new-brand">+ Cadastrar primeira publi</button></div>`;
+    return;
+  }
+  const active=brands.filter(b=>isRec(b)||posts.some(p=>p.brand===b.id&&(inMonth(p)||(!p.date&&p.status!=='postado')))||(b.months&&b.months[k])).sort((a,b)=>a.name.localeCompare(b.name));
+  const rest=brands.filter(b=>!active.includes(b)).sort((a,b)=>a.name.localeCompare(b.name));
+  const total=sum(active,b=>+bm(b).value||0), paid=sum(active.filter(b=>bm(b).pay==='pago'),b=>+bm(b).value||0);
+  const cards=active.map(b=>{
+    const mo=bm(b), list=sortPosts(posts.filter(p=>p.brand===b.id&&(inMonth(p)||(!p.date&&p.status!=='postado'))));
+    const done=list.filter(p=>p.status==='postado').length, late=list.filter(isLate).length;
+    const pg=PAG.find(x=>x.k===mo.pay)||PAG[0];
+    const pct=list.length?Math.round(done/list.length*100):0;
+    const v=sum(list.filter(hasMetrics),views);
+    return `<article class="bc" style="--bcol:${esc(b.color)}">
+      <div class="bc-h"><h2>${esc(b.name)}</h2><span class="val">${mo.value?BRL.format(mo.value):''}</span></div>
+      <div class="bc-b">
+        ${mo.deliv?`<div style="font-weight:600">${esc(mo.deliv)}</div>`:''}
+        <div class="meta">${mo.rec?'<span class="pill" style="--c:var(--accent)">Mensal fixo</span>':''}<span class="pill" style="--c:var(--st-${pg.c})">${pg.n} em ${mes}${mo.paydate?' · '+ddmm(mo.paydate):''}</span>${late?`<span class="pill" style="--c:var(--st-gravar)">${late} atrasad${late>1?'as':'a'}</span>`:''}${v?`<span>${NUM.format(v)} views</span>`:''}${b.contact?`<span>${esc(b.contact)}</span>`:''}</div>
+        <div><div class="prog"><span>${done} de ${list.length} entregas postadas em ${mes}</span><span>${pct}%</span></div><div class="bar"><i style="width:${pct}%"></i></div></div>
+        ${list.length?`<ul class="dl">${list.map(p=>`<li class="${isLate(p)?'late':''}"><span class="d num">${ddmm(p.date)}</span><button class="link t" type="button" data-edit="${p.id}">${esc(p.title)}</button>${stPill(p.status)}</li>`).join('')}</ul>`:`<p class="muted" style="margin:0">Nenhuma entrega marcada em ${mes}.</p>`}
+      </div>
+      <div class="bc-f"><button class="btn primary" type="button" data-new-delivery="${b.id}">+ Entrega</button><button class="btn" type="button" data-new-delivery="${b.id}" data-nodate="1">+ Entrega sem data</button><button class="btn" type="button" data-brand-edit="${b.id}">Contrato de ${mes}</button></div>
+    </article>`;
+  }).join('');
+  const head=`<div class="mc-head"><span><b style="color:var(--ink)">${active.length}</b> marca${active.length===1?'':'s'} em ${mes}</span><span><b style="color:var(--ink)">${BRL.format(total)}</b> em contratos</span><span><b style="color:var(--ink)">${BRL.format(total-paid)}</b> a receber</span></div>`;
+  const others=rest.length?`<div class="panel"><h2>Outras marcas</h2><p class="hint">Sem entrega em ${mes}. Clique para marcar uma entrega neste mês.</p><div class="actions">${rest.map(b=>`<button class="btn" type="button" data-new-delivery="${b.id}"><i class="dot" style="background:${esc(b.color)}"></i> ${esc(b.name)}</button>`).join('')}</div></div>`:'';
+  $('#view').innerHTML=head+(active.length?`<div class="brands">${cards}</div>`:`<div class="empty"><h2>Nenhuma publi em ${mes}</h2><p>Use as setas no topo para ver outros meses, ou marque uma entrega de uma das marcas abaixo.</p></div>`)+others;
+}
+
+/* ---------- desempenho ---------- */
+function renderPerf(){
+  const mes=mesNome();
+  const pool=posts.filter(p=>p.brand&&inMonth(p)&&(perfBrand==='todas'||p.brand===perfBrand));
+  const postadas=pool.filter(p=>p.status==='postado'), med=postadas.filter(hasMetrics);
+  const missing=sortPosts(postadas.filter(p=>!hasMetrics(p)));
+  const V=sum(med,views), I=sum(med,inter), val=sum(med,postValue);
+  const engAvg=V?I/V*100:null, cpm=V&&val?val/V*1000:null;
+  const org=posts.filter(p=>!p.brand&&inMonth(p)&&hasMetrics(p)), orgV=sum(org,views), orgEng=orgV?sum(org,inter)/orgV*100:null;
+  const orgViews=org.length?orgV/org.length:null, pubViews=med.length?V/med.length:null;
+  const cmp=(a,b)=>a==null||b==null?'':(a>=b?`<span class="better">acima</span>`:`<span class="worse">abaixo</span>`);
+  const mcLine=`<div class="mc-head">${['instagram','tiktok'].map(n=>{const s=mc.state[mk(n)];return `<span>${n==='instagram'?'Instagram':'TikTok'}: ${s==='ok'?'<span class="ok">números do Metricool em dia</span>':s==='loading'?'buscando no Metricool…':s==='error'?'<span class="worse">Metricool não respondeu</span>':'—'}</span>`}).join('')}<button class="btn" type="button" data-act="mc-refresh">Atualizar números</button><a href="#redes">Vincular posts de ${mes} →</a></div>`;
+  // últimos 6 meses até o mês escolhido
+  const hist=[];for(let i=5;i>=0;i--){const d=new Date(cursor.getFullYear(),cursor.getMonth()-i,1),k=ymOf(d);const ps=posts.filter(p=>p.brand&&(p.date||'').slice(0,7)===k&&p.status==='postado'&&hasMetrics(p)&&(perfBrand==='todas'||p.brand===perfBrand));hist.push({k,lab:MES[d.getMonth()].slice(0,3)+'/'+String(d.getFullYear()).slice(2),n:ps.length,v:sum(ps,views),cur:i===0})}
+  const hmax=Math.max(1,...hist.map(h=>h.v));
+  const histHtml=`<div class="panel"><h2>Views das publis, mês a mês</h2><div class="bars">${hist.map(h=>`<div class="br"><span class="lab">${h.cur?'<b>':''}${h.lab}${h.cur?'</b>':''} <span class="muted">${h.n} publi${h.n===1?'':'s'}</span></span><span class="track"><i style="width:${(h.v/hmax*100).toFixed(1)}%;background:${h.cur?'var(--accent)':'color-mix(in srgb,var(--accent) 45%,var(--sunk))'}"></i></span><span class="num">${h.v?NUM.format(h.v):'—'}</span></div>`).join('')}</div></div>`;
+  const missHtml=missing.length?`<div class="panel"><h2>Faltam os números de ${missing.length} publi${missing.length>1?'s':''}</h2><p class="hint">Vincule o post em Posts publicados para os números virem do Metricool, ou abra e preencha.</p><ul class="dl">${missing.map(p=>`<li><span class="d num">${ddmm(p.date)}</span><button class="link t" type="button" data-edit="${p.id}">${esc(p.title)}</button><span class="pill" style="--c:${esc(brandById(p.brand)?.color||'var(--muted)')}">${esc(brandById(p.brand)?.name||'')}</span></li>`).join('')}</ul></div>`:'';
+  if(!med.length){
+    $('#view').innerHTML=`${mcLine}<div class="empty"><h2>Sem resultados de publi em ${mes}</h2><p>${pool.length?`Há ${pool.length} entrega${pool.length>1?'s':''} de publi em ${mes}, mas nenhuma postada com números ainda.`:`Nenhuma entrega de publi marcada em ${mes}.`} Quando uma entrega estiver como Postado e vinculada ao post publicado, aparecem aqui as views, o engajamento, o CPM e a comparação com seus posts orgânicos do mês.</p></div>${missHtml}${histHtml}`;
+    return;
+  }
+  const top=med.slice().sort((a,b)=>views(b)-views(a)).slice(0,15), max=views(top[0])||1;
+  const bars=top.map(p=>{const b=brandById(p.brand);return `<div class="br"><span class="lab"><button class="link" type="button" data-edit="${p.id}" style="font-weight:500">${esc(p.title)}</button> <span class="muted">${ddmm(p.date)}</span></span><span class="track"><i style="width:${(views(p)/max*100).toFixed(1)}%;background:${esc(b?.color||'var(--accent)')}"></i></span><span class="num">${NUM.format(views(p))}</span></div>`}).join('');
+  const byBrand=perfBrand==='todas'?brands.filter(b=>posts.some(p=>p.brand===b.id&&inMonth(p))).map(b=>{
+    const all=posts.filter(p=>p.brand===b.id&&inMonth(p)), m=all.filter(p=>p.status==='postado'&&hasMetrics(p)), v=sum(m,views), it=sum(m,inter), vv=sum(m,postValue), mo=bm(b);
+    return `<tr><td><span class="pill" style="--c:${esc(b.color)}"><i class="dot" style="background:${esc(b.color)}"></i>${esc(b.name)}</span></td><td class="num">${all.filter(p=>p.status==='postado').length}/${all.length}</td><td class="num">${v?INT.format(v):'—'}</td><td class="num">${PCT(v?it/v*100:null)}</td><td class="num">${mo.value?BRL.format(mo.value):'—'}</td><td class="num">${v&&vv?BRL2.format(vv/v*1000):'—'}</td></tr>`}).join(''):'';
+  const detail=sortPosts(med).reverse().map(p=>{const m=p.metrics||{},b=brandById(p.brand);return `<tr><td class="num">${ddmm(p.date)}</td><td><button class="link" type="button" data-edit="${p.id}">${esc(p.title)}</button><div class="muted" style="font-size:12px">${esc(b?.name||'')} · ${esc(p.rede||'')}</div></td><td class="num">${INT.format(views(p))}</td><td class="num">${m.likes!=null?INT.format(m.likes):'—'}</td><td class="num">${m.comments!=null?INT.format(m.comments):'—'}</td><td class="num">${m.shares!=null?INT.format(m.shares):'—'}</td><td class="num">${m.saves!=null?INT.format(m.saves):'—'}</td><td class="num"><b>${PCT(eng(p))}</b></td><td class="num">${m.clicks!=null?INT.format(m.clicks):'—'}</td>${p.link?`<td><a href="${esc(p.link)}" target="_blank" rel="noopener">abrir</a></td>`:'<td></td>'}</tr>`}).join('');
+  $('#view').innerHTML=`
+    <div class="kpis">
+      <div class="kpi"><div class="l">Publis postadas em ${mes}</div><div class="v">${postadas.length}</div><div class="s">${med.length} com números · ${pool.length} no mês</div></div>
+      <div class="kpi"><div class="l">Views somadas</div><div class="v">${NUM.format(V)}</div><div class="s">média ${NUM.format(pubViews)} por publi${orgViews?` · ${cmp(pubViews,orgViews)} do orgânico do mês (${NUM.format(orgViews)})`:''}</div></div>
+      <div class="kpi"><div class="l">Engajamento</div><div class="v">${PCT(engAvg)}</div><div class="s">interações ÷ views${orgEng!=null?` · orgânico ${PCT(orgEng)} ${cmp(engAvg,orgEng)}`:''}</div></div>
+      <div class="kpi"><div class="l">CPM do mês</div><div class="v">${cpm?BRL2.format(cpm):'—'}</div><div class="s">${cpm?'quanto as marcas pagaram por mil views':'coloque o valor do contrato do mês em Publis'}</div></div>
+    </div>
+    ${mcLine}
+    <div class="two">
+      <div class="panel"><h2>Views por publi em ${mes}</h2><p class="hint">Cor = marca. Clique para abrir o post.</p><div class="bars">${bars}</div></div>
+      ${perfBrand==='todas'?`<div class="panel"><h2>Por marca em ${mes}</h2><div class="tw" style="border:0"><table><thead><tr><th>Marca</th><th class="num">Postadas</th><th class="num">Views</th><th class="num">Engaj.</th><th class="num">Contrato</th><th class="num">CPM</th></tr></thead><tbody>${byBrand}</tbody></table></div><p class="hint">CPM = contrato do mês dividido pelas entregas do mês, por mil views.</p></div>`:histHtml}
+    </div>
+    ${perfBrand==='todas'?histHtml:''}
+    <div class="panel"><h2>Publis medidas em ${mes}</h2><div class="tw" style="border:0"><table><thead><tr><th class="num">Data</th><th>Post</th><th class="num">Views</th><th class="num">Curt.</th><th class="num">Coment.</th><th class="num">Compart.</th><th class="num">Salv.</th><th class="num">Engaj.</th><th class="num">Cliques</th><th></th></tr></thead><tbody>${detail}</tbody></table></div></div>
+    ${missHtml}`;
+}
+
+/* ---------- Metricool ---------- */
+const MC='Metricool Social Media Management';
+const MCF={instagram:['IGRE02','IGRE03','IGRE06','IGRE23','IGRE11','IGRE10','IGRE07','IGRE21','IGRE12'],tiktok:['TKPO02','TKPO05','TKPO03','TKPO07','TKPO11','TKPO08','TKPO09','TKPO10']};
+const MKEYS_NET=['views','reach','likes','comments','shares','saves'];
+let mcp=null;
+const mc={net:'instagram',filter:'todos',items:{},state:{},err:{},at:{},brand:{},retried:{}};
+const mk=n=>acct+'|'+n+'|'+YM();
+const normUrl=u=>String(u||'').split(/[?#]/)[0].replace(/\/+$/,'').toLowerCase();
+const nonNull=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v!=null));
+function handles(){return brands.flatMap(b=>String(b.handle||'').toLowerCase().split(/[\s,]+/).filter(h=>h.length>2))}
+function looksPubli(t){const s=t.toLowerCase();return /#publi\b|\bpubli\b|parceria|patrocin|cupom|afiliad/.test(s)||handles().some(h=>s.includes(h))||brands.some(b=>{const w=String(b.name||'').toLowerCase().split(/\s+/)[0];return w.length>3&&s.includes(w)})}
+function parseRow(net,r){
+  const dt=String(r[0]||''); if(dt.length<8)return null;
+  const n=v=>v==null||v===''?null:Number(v);
+  return {net,key:net+'|'+normUrl(r[2]),date:`${dt.slice(0,4)}-${dt.slice(4,6)}-${dt.slice(6,8)}`,time:dt.length>=12?`${dt.slice(8,10)}:${dt.slice(10,12)}`:'',text:String(r[1]||'').trim(),url:String(r[2]||''),
+    m:{views:n(r[3]),reach:n(r[4]),likes:n(r[5]),comments:n(r[6]),shares:n(r[7]),saves:net==='instagram'?n(r[8]):null}};
+}
+async function mcLoad(net,force){
+  const key=mk(net), y=cursor.getFullYear(), m=cursor.getMonth();
+  const from=iso(new Date(y,m,1)), last=iso(new Date(y,m+1,0)), to=last<TODAY?last:TODAY;
+  mc.state[key]='loading'; mc.err[key]=null; if(view==='redes')render();
+  if(from>TODAY){mc.items[key]=[];mc.state[key]='ok';render();return}
+  try{
+    if(!mcp) mcp=window.claude&&window.claude.use?await window.claude.use('mcp'):null;
+    if(!mcp) throw {code:'no_mcp'};
+    const a=acct;
+    if(force||!(a in mc.brand)){
+      const bc={staleTime:86400000,gcTime:86400000}; if(force)bc.refresh=true;
+      const r=await mcp.callTool(MC,'getBrandSettings',{},{cache:bc});
+      const want=ACCTS[a].ig, clean=v=>String(v||'').toLowerCase().replace(/^@/,'');
+      const b=((r.payload&&r.payload.data)||[]).find(x=>[x.label,x.networksData&&x.networksData.instagramData,x.networksData&&x.networksData.tiktokData].some(v=>clean(v)===want));
+      mc.brand[a]=b?{id:String(b.id),label:b.label||want}:null;
+    }
+    if(!mc.brand[a]) throw {code:'no_account'};
+    const input={brandId:mc.brand[a].id,from:from+'T00:00:00-03:00',to:to+'T23:59:59-03:00',metrics:MCF[net]};
+    const cache={staleTime:900000,gcTime:86400000}; if(force)cache.refresh=true;
+    const r=await mcp.callTool(MC,'getAnalyticsDataByMetrics',input,{cache});
+    if(a!==acct){mc.state[key]=undefined;return}
+    mc.items[key]=(((r.payload&&r.payload.rows))||[]).map(x=>parseRow(net,x)).filter(i=>i&&i.date>=from&&i.date<=last);
+    mc.at[key]=r.cache?r.cache.storedAt:Date.now(); mc.state[key]='ok';
+    await autoSync(key);
+  }catch(e){
+    mc.state[key]='error'; mc.err[key]=e||{};
+    if(e&&e.retryable&&!mc.retried[key]){mc.retried[key]=true;setTimeout(()=>mcLoad(net),Math.max(e.retryAfterMs||0,1200+Math.random()*1500));}
+  }
+  render();
+}
+function mcEnsure(){
+  if(!loaded.p||!loaded.b)return;
+  const nets=view==='redes'?[mc.net]:view==='desempenho'?['instagram','tiktok']:[];
+  for(const n of nets) if(!mc.state[mk(n)]) mcLoad(n);
+}
+async function autoSync(key){
+  if(!db||!canWrite||!mc.items[key]||!key.startsWith(acct+'|'))return; // nunca grava números de uma conta na outra
+  const map=new Map(mc.items[key].map(i=>[normUrl(i.url),i])); let n=0;
+  for(const p of posts){
+    if(!p.link)continue; const it=map.get(normUrl(p.link)); if(!it)continue;
+    const cur=p.metrics||{}, next={...cur,...nonNull(it.m)};
+    if(MKEYS_NET.every(k=>(cur[k]??null)===(next[k]??null)))continue;
+    try{await db.collection(C('posts')).doc(p.id).update({metrics:next,metricsSource:'metricool',metricsAt:new Date().toISOString()});n++}catch(_){}
+  }
+  if(n)toast(`${n} post${n>1?'s':''} da agenda atualizado${n>1?'s':''} com os números do Metricool`);
+}
+function mcErrorBox(e){
+  const c=e&&e.code;
+  const msg={no_mcp:'A conexão com o Metricool só funciona com a página aberta no claude.ai.',
+    server_not_connected:'O Metricool não está conectado na sua conta. Adicione em claude.ai → Configurações → Conectores.',
+    selection_required:'Você tem mais de um Metricool conectado. Escolha qual usar no aviso do claude.ai.',
+    needs_reauth:'A conexão com o Metricool expirou. Reconecte em claude.ai → Configurações → Conectores.',
+    not_in_manifest:'Esta página ainda não tem permissão pra ler o Metricool.',
+    approval_required:'Esta página precisa da sua permissão pra ler o Metricool.',
+    blocked_by_policy:'Sua organização bloqueou o Metricool aqui.',
+    no_account:`O ${ACCTS[acct].name} ainda não está no seu Metricool. No Metricool, adicione ${ACCTS[acct].name} como uma marca nova e conecte o Instagram e o TikTok dele. Depois clique em Tentar de novo.`,
+    server_unavailable:'O Metricool não respondeu agora. Tente de novo em alguns segundos.'}[c]
+    ||('O Metricool respondeu com erro'+(e&&e.message?': '+e.message:'.'));
+  const btn=['no_account','not_in_manifest','approval_required','server_unavailable','tool_error','upstream_error'].includes(c)||!msg?`<button class="btn primary" type="button" data-act="mc-refresh">${c==='not_in_manifest'||c==='approval_required'?'Permitir e carregar':'Tentar de novo'}</button>`:'';
+  return `<div class="err"><span>${esc(msg)}</span>${btn}</div>`;
+}
+function renderRedes(){
+  const net=mc.net, key=mk(net), st=mc.state[key], items=mc.items[key], mes=mesNome();
+  if(st==='error'&&!items){$('#view').innerHTML=mcErrorBox(mc.err[key]);return}
+  if(!items){$('#view').innerHTML=`<div class="note">${loaded.p?`Buscando seus posts de ${mes} no Metricool…`:'Carregando a agenda…'}</div>`;return}
+  const byLink=new Map(posts.filter(p=>p.link).map(p=>[normUrl(p.link),p]));
+  let list=items.map(i=>({...i,post:byLink.get(normUrl(i.url)),publi:looksPubli(i.text)}));
+  if(mc.filter==='publi')list=list.filter(i=>i.publi||(i.post&&i.post.brand));
+  if(mc.filter==='soltos')list=list.filter(i=>!i.post);
+  const free=posts.filter(p=>!p.link||!items.some(i=>normUrl(i.url)===normUrl(p.link)));
+  const rows=list.map(i=>{
+    const m=i.m, v=m.views||0, it=(m.likes||0)+(m.comments||0)+(m.shares||0)+(m.saves||0);
+    let link;
+    if(i.post){const b=brandById(i.post.brand);link=`<span class="ok">✓</span> <button class="link" type="button" data-edit="${i.post.id}">${esc(i.post.title)}</button>${b?` <span class="pill" style="--c:${esc(b.color)}">${esc(b.name)}</span>`:''}`}
+    else{
+      const near=free.filter(p=>Math.abs(parse(p.date)-parse(i.date))<=4*864e5).sort((a,b)=>(b.brand?1:0)-(a.brand?1:0)||Math.abs(parse(a.date)-parse(i.date))-Math.abs(parse(b.date)-parse(i.date)));
+      link=`<select class="lnk" data-mclink="${esc(i.key)}" aria-label="Vincular este post"${canWrite?'':' disabled'}><option value="">Vincular…</option>${near.length?`<optgroup label="Posts da agenda perto dessa data">${near.map(p=>`<option value="post:${p.id}">${ddmm(p.date)} · ${esc(p.title.slice(0,50))}${p.brand?' (publi)':''}</option>`).join('')}</optgroup>`:''}<optgroup label="Criar na agenda como postado">${brands.map(b=>`<option value="new:${b.id}">+ Publi ${esc(b.name)}</option>`).join('')}<option value="new:">+ Post orgânico</option></optgroup></select>`;
+    }
+    return `<tr><td class="num">${ddmm(i.date)}<div class="muted" style="font-size:12px">${esc(i.time)}</div></td><td><div class="txt"><a href="${esc(i.url)}" target="_blank" rel="noopener" style="color:inherit">${esc(i.text||'(sem legenda)')}</a></div>${i.publi?'<span class="tag">parece publi</span>':''}</td><td class="num"><b>${v?INT.format(v):'0'}</b></td><td class="num">${m.likes!=null?INT.format(m.likes):'—'}</td><td class="num">${m.comments!=null?INT.format(m.comments):'—'}</td><td class="num">${m.shares!=null?INT.format(m.shares):'—'}</td><td class="num">${m.saves!=null?INT.format(m.saves):'—'}</td><td class="num">${v?PCT(it/v*100):'—'}</td><td>${link}</td></tr>`;
+  }).join('');
+  const at=mc.at[key]?new Date(mc.at[key]).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
+  const tot=sum(items,i=>i.m.views||0), linked=items.filter(i=>byLink.has(normUrl(i.url))).length;
+  $('#view').innerHTML=`${st==='error'?mcErrorBox(mc.err[key]):''}
+    <div class="mc-head"><span><b style="color:var(--ink)">${items.length}</b> posts no ${net==='instagram'?'Instagram':'TikTok'} em ${mes}</span><span><b style="color:var(--ink)">${NUM.format(tot)}</b> views</span><span><b style="color:var(--ink)">${linked}</b> vinculados à agenda</span>${mc.brand[acct]?`<span>conta @${esc(mc.brand[acct].label)}</span>`:''}${at?`<span>Metricool · ${st==='loading'?'atualizando…':'atualizado '+at}</span>`:''}</div>
+    <p class="muted" style="margin:0;font-size:14px">Vincule um post a uma entrega da agenda e os números dele passam a se atualizar sozinhos sempre que você abrir Desempenho ou esta aba.${net==='tiktok'?' O TikTok não informa salvamentos.':''}</p>
+    <div class="tw"><table><thead><tr><th class="num">Data</th><th>Post</th><th class="num">Views</th><th class="num">Curt.</th><th class="num">Coment.</th><th class="num">Compart.</th><th class="num">Salv.</th><th class="num">Engaj.</th><th>Na agenda</th></tr></thead><tbody>${rows||`<tr><td colspan="9" class="muted" style="padding:20px">${items.length?'Nada com esse filtro.':`Nenhum post publicado em ${mes}.`}</td></tr>`}</tbody></table></div>`;
+}
+async function mcLinkAction(sel){
+  const val=sel.value; if(!val)return; if(!guard()){sel.value='';return}
+  const it=(mc.items[mk(mc.net)]||[]).find(i=>i.key===sel.dataset.mclink); if(!it)return;
+  const stamp={metricsSource:'metricool',metricsAt:new Date().toISOString()};
+  sel.disabled=true;
+  try{
+    if(val.startsWith('post:')){
+      const p=posts.find(x=>x.id===val.slice(5)); if(!p)return;
+      await db.collection(C('posts')).doc(p.id).update({link:it.url,status:'postado',metrics:{...(p.metrics||{}),...nonNull(it.m)},...stamp,updatedAt:stamp.metricsAt});
+      toast('Vinculado: '+p.title);
+    }else{
+      const brand=val.slice(4)||null, first=(it.text.split('\n')[0]||'Post').replace(/\s*#\S+/g,'').trim().slice(0,80)||'Post';
+      await db.collection(C('posts')).doc().set({title:first,date:it.date,time:it.time,status:'postado',rede:it.net==='instagram'?'Instagram':'TikTok',formato:it.net==='instagram'?'Reel':'Vídeo curto',brand,collab:'',notes:it.text,link:it.url,metrics:nonNull(it.m),...stamp,updatedAt:stamp.metricsAt});
+      toast(brand?'Publi criada na agenda':'Post criado na agenda');
+    }
+  }catch(e){fail(e);sel.disabled=false;sel.value=''}
+}
+
+function render(){
+  document.querySelectorAll('[data-tab]').forEach(a=>{if(a.dataset.tab===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  const pend=posts.filter(p=>p.brand&&inMonth(p)&&p.status!=='postado').length,c=$('#c-publis');c.textContent=pend;c.hidden=!pend;
+  renderAlerts();renderToolbar();
+  const gl=gravs.filter(gLate).length,cg=$('#c-grav');cg.textContent=gl;cg.hidden=!gl;
+  ({overview:renderOverview,agenda:renderAgenda,longos:renderAgenda,gravacao:renderGrav,publis:renderPublis,desempenho:renderPerf,redes:renderRedes})[view]();
+  mcEnsure();
+}
+function route(){let h=location.hash.slice(1);if(h==='lista'){pmode='lista';h='agenda';history.replaceState(null,'','#agenda')}view=['overview','agenda','gravacao','longos','publis','desempenho','redes'].includes(h)?h:'agenda';render()}
+window.addEventListener('hashchange',route);
+
+/* ---------- formulários ---------- */
+const opt=(arr,sel)=>arr.map(v=>typeof v==='string'?`<option${v===sel?' selected':''}>${esc(v)}</option>`:`<option value="${v.k}"${v.k===sel?' selected':''}>${esc(v.n)}</option>`).join('');
+const MKEYS=['views','reach','likes','comments','shares','saves','clicks','sales'];
+function openPost(id,preset={}){
+  const p=id?posts.find(x=>x.id===id):null; if(id&&!p)return;
+  editingPost=p?p.id:null;
+  const lg=preset.tipo?preset.tipo==='longo':(!p&&view==='longos');
+  const d=p||{title:'',date:preset.date||TODAY,time:'',status:preset.brand?'gravar':'gravar',redes:lg?['YouTube']:['Instagram'],formato:lg?'Vídeo longo':'Reel',tipo:lg?'longo':'curto',brand:preset.brand||'',notes:'',link:'',collab:'',metrics:{},...preset};
+  $('#post-h').textContent=p?(isLongo(d)?'Editar vídeo longo':'Editar post'):(d.tipo==='longo'?'Novo vídeo longo':'Novo post');
+  $('#f-tipo').value=d.tipo==='longo'?'longo':'curto';
+  $('#f-title').value=d.title||'';$('#f-date').value=d.date||'';{const nd=preset.nodate||(p&&!p.date);$('#f-nodate').checked=!!nd;$('#f-date').disabled=!!nd;if(nd)$('#f-date').value=''}$('#f-time').value=d.time||'';
+  $('#f-status').innerHTML=opt(ST,d.status);{const sel=Array.isArray(d.redes)?d.redes:String(d.rede||'').split(/\s*\+\s*/).filter(Boolean);$('#f-redes').innerHTML=REDES.map(r=>`<label><input type="checkbox" value="${esc(r)}"${sel.includes(r)?' checked':''}>${esc(r)}</label>`).join('')}$('#f-formato').innerHTML=opt(FORMATOS,d.formato);
+  $('#f-brand').innerHTML=`<option value="">Nenhuma (orgânico)</option>`+brands.map(b=>`<option value="${b.id}"${b.id===d.brand?' selected':''}>${esc(b.name)}</option>`).join('');
+  $('#f-notes').value=d.notes||'';$('#f-link').value=d.link||'';$('#f-collab').value=d.collab||'';
+  for(const k of MKEYS){const v=d.metrics?.[k];$('#m-'+k).value=v==null?'':v}
+  calcPost();
+  $('#post-del').hidden=!p;$('#post-dup').hidden=!p;clearTimeout(AS.post.timer);AS.post.timer=null;saveMsg('post',p?'Tudo salvo · alterações salvam sozinhas':'Salva sozinho quando tiver vídeo e data (ou Sem data definida)');disarm($('#post-del'));
+  $('#dlg-post').showModal();
+}
+function readMetrics(){const o={};for(const k of MKEYS){const v=$('#m-'+k).value.trim();o[k]=v===''?null:Number(v)}return o}
+function calcPost(){
+  const m=readMetrics(),v=+m.views||0,it=(+m.likes||0)+(+m.comments||0)+(+m.shares||0)+(+m.saves||0);
+  const b=brandById($('#f-brand').value);let t='';
+  if(v){t=`Engajamento ${PCT(it/v*100)}`;if(b&&b.value){const n=Math.max(1,posts.filter(q=>q.brand===b.id).length+(editingPost&&posts.find(q=>q.id===editingPost)?.brand===b.id?0:1));t+=` · CPM ${BRL2.format(b.value/n/v*1000)}`}}
+  $('#m-calc').textContent=t;
+}
+document.getElementById('form-post').addEventListener('input',e=>{if(e.target.id.startsWith('m-')||e.target.id==='f-brand')calcPost()});
+function postData(){
+  return {title:$('#f-title').value.trim(),date:$('#f-nodate').checked?'':$('#f-date').value,time:$('#f-time').value,status:$('#f-status').value,redes:[...document.querySelectorAll('#f-redes input:checked')].map(i=>i.value),rede:[...document.querySelectorAll('#f-redes input:checked')].map(i=>i.value).join(' + '),formato:$('#f-formato').value,tipo:$('#f-tipo').value,brand:$('#f-brand').value||null,collab:$('#f-collab').value.trim(),notes:$('#f-notes').value,link:$('#f-link').value.trim(),metrics:readMetrics(),updatedAt:new Date().toISOString()};
+}
+function guard(){if(!db){toast('Abra no claude.ai para salvar');return false}if(!canWrite){toast('Você só tem acesso de leitura');return false}return true}
+function fail(e){toast(e&&e.code==='quota_exceeded'?'Limite de armazenamento cheio. Exclua posts antigos.':'Não salvou. Tente de novo.')}
+/* ---------- salvamento automático ---------- */
+const AS={post:{timer:null,chain:Promise.resolve()},brand:{timer:null,chain:Promise.resolve()},grav:{timer:null,chain:Promise.resolve()}};
+function saveMsg(kind,t,cls=''){const el=$('#'+kind+'-save');el.textContent=t;el.className='saved '+cls}
+function brandData(){
+  const v=$('#b-value').value.trim();
+  return {name:$('#b-name').value.trim(),color:(document.querySelector('input[name=bcolor]:checked')||{}).value||CORES[0],...brandContract(v),contact:$('#b-contact').value.trim(),handle:$('#b-handle').value.trim(),notes:$('#b-notes').value,updatedAt:new Date().toISOString()};
+}
+async function doSave(kind){
+  if(!db){saveMsg(kind,'Abra no claude.ai para salvar','bad');return false}
+  if(!canWrite){saveMsg(kind,'Só leitura: não dá pra salvar','bad');return false}
+  const isPost=kind==='post', isGrav=kind==='grav', data=isPost?postData():isGrav?gravData():brandData();
+  if(isPost&&(!data.title||(!data.date&&!$('#f-nodate').checked))){saveMsg(kind,'Preencha o vídeo e a data (ou marque Sem data definida)','bad');return false}
+  if(isGrav&&((!data.title&&!data.items.length)||!data.date)){saveMsg(kind,'Escreva pelo menos um vídeo e a data para salvar','bad');return false}
+  if(!isPost&&!isGrav&&!data.name){saveMsg(kind,'Preencha o nome da marca para salvar','bad');return false}
+  const col=db.collection(C(isPost?'posts':isGrav?'gravacoes':'brands')), id=isPost?editingPost:isGrav?editingGrav:editingBrand;
+  const ref=id?col.doc(id):col.doc();
+  try{
+    await ref.set(data);
+    if(isGrav){editingGrav=ref.id;$('#grav-del').hidden=false;$('#grav-h').textContent='Editar gravação'}
+    else if(isPost){editingPost=ref.id;$('#post-del').hidden=false;$('#post-dup').hidden=false;$('#post-h').textContent='Editar post'}
+    else{editingBrand=ref.id;$('#brand-del').hidden=false;$('#brand-h').textContent='Editar publi'}
+    saveMsg(kind,'Salvo ✓','good');return true;
+  }catch(e){saveMsg(kind,e&&e.code==='quota_exceeded'?'Armazenamento cheio: não salvou':'Não salvou. Tente de novo.','bad');return false}
+}
+function queueSave(kind){const a=AS[kind];clearTimeout(a.timer);saveMsg(kind,'Salvando…');a.timer=setTimeout(()=>flush(kind),700)}
+function flush(kind){const a=AS[kind];clearTimeout(a.timer);a.timer=null;a.chain=a.chain.then(()=>doSave(kind));return a.chain}
+$('#f-nodate').addEventListener('change',e=>{const on=e.target.checked;$('#f-date').disabled=on;if(on)$('#f-date').value='';else if(!$('#f-date').value)$('#f-date').value=defDate()});
+$('#form-post').addEventListener('input',()=>queueSave('post'));
+$('#form-post').addEventListener('change',()=>queueSave('post'));
+$('#form-brand').addEventListener('input',()=>queueSave('brand'));
+$('#form-brand').addEventListener('change',()=>queueSave('brand'));
+$('#dlg-post').addEventListener('close',()=>{if(AS.post.timer)flush('post')});
+$('#dlg-brand').addEventListener('close',()=>{if(AS.brand.timer)flush('brand')});
+$('#form-grav').addEventListener('input',()=>queueSave('grav'));
+$('#form-grav').addEventListener('change',()=>queueSave('grav'));
+$('#dlg-grav').addEventListener('close',()=>{if(AS.grav.timer)flush('grav')});
+$('#form-grav').addEventListener('submit',async e=>{e.preventDefault();if(!guard())return;if(await flush('grav')){$('#dlg-grav').close();toast('Gravação salva')}});
+$('#grav-del').addEventListener('click',e=>armDelete(e.currentTarget,async()=>{clearTimeout(AS.grav.timer);AS.grav.timer=null;await db.collection(C('gravacoes')).doc(editingGrav).delete();$('#dlg-grav').close()}));
+$('#form-post').addEventListener('submit',async e=>{
+  e.preventDefault(); if(!guard())return;
+  if(await flush('post')){$('#dlg-post').close();toast('Post salvo')}
+});
+$('#post-dup').addEventListener('click',()=>{const d=postData();editingPost=null;$('#post-h').textContent='Cópia do post';$('#post-del').hidden=true;$('#post-dup').hidden=true;$('#f-status').value='gravar';for(const k of MKEYS)$('#m-'+k).value='';$('#f-link').value='';if(d.date)$('#f-date').value=addDays(d.date,7);calcPost();queueSave('post');toast('Cópia criada uma semana depois: ajuste a data se precisar')});
+function disarm(b){b.classList.remove('arm');b.textContent='Excluir'}
+async function armDelete(btn,fn){
+  if(!btn.classList.contains('arm')){btn.classList.add('arm');btn.textContent='Confirmar exclusão';return}
+  if(!guard())return; try{await fn();toast('Excluído')}catch(e){fail(e)}
+}
+$('#post-del').addEventListener('click',e=>armDelete(e.currentTarget,async()=>{clearTimeout(AS.post.timer);AS.post.timer=null;await db.collection(C('posts')).doc(editingPost).delete();$('#dlg-post').close()}));
+
+function brandContract(v){
+  const old=brandById(editingBrand)||{}, rec=$('#b-rec').checked, deliv=$('#b-deliv').value.trim(), value=v===''?null:Number(v), pay=$('#b-pay').value, paydate=$('#b-paydate').value;
+  const months={...(old.months||{})};
+  if(rec){months[YM()]={pay,paydate};const since=old.recurring&&old.since&&old.since<YM()?old.since:YM();return {recurring:true,since,fixed:{deliv,value},months}}
+  months[YM()]={deliv,value,pay,paydate};return {recurring:false,since:null,fixed:null,months};
+}
+function openBrand(id){
+  const b=id?brandById(id):null; editingBrand=b?b.id:null;
+  const mo=bm(b);const d=b?{...b,deliv:mo.deliv,value:mo.value,pay:mo.pay,paydate:mo.paydate}:{name:'',color:CORES[brands.length%CORES.length],deliv:'',value:'',pay:'pendente',paydate:'',contact:'',notes:''};
+  $('#b-sec').innerHTML=`Contrato de ${mesNome()} ${cursor.getFullYear()} <small>outro mês: troque pela seta no topo</small>`;
+  $('#brand-h').textContent=b?'Editar publi':'Nova publi';
+  $('#b-name').value=d.name;$('#b-deliv').value=d.deliv||'';$('#b-value').value=d.value??'';$('#b-pay').innerHTML=opt(PAG,d.pay||'pendente');
+  $('#b-paydate').value=d.paydate||'';$('#b-contact').value=d.contact||'';$('#b-notes').value=d.notes||'';$('#b-handle').value=d.handle||'';
+  const cols=CORES.includes(d.color)?CORES:[d.color,...CORES];
+  $('#b-colors').innerHTML=cols.map((c,i)=>`<label style="--s:${esc(c)}"><input type="radio" name="bcolor" value="${esc(c)}"${c===d.color?' checked':''} aria-label="Cor ${i+1}"></label>`).join('');
+  $('#b-rec').checked=!!(b&&b.recurring);
+  $('#brand-del').hidden=!b;clearTimeout(AS.brand.timer);AS.brand.timer=null;saveMsg('brand',b?'Tudo salvo · alterações salvam sozinhas':'Salva sozinho quando tiver o nome');disarm($('#brand-del'));
+  $('#dlg-brand').showModal();
+}
+$('#form-brand').addEventListener('submit',async e=>{
+  e.preventDefault(); if(!guard())return;
+  if(await flush('brand')){$('#dlg-brand').close();toast('Publi salva')}
+});
+$('#brand-del').addEventListener('click',e=>armDelete(e.currentTarget,async()=>{clearTimeout(AS.brand.timer);AS.brand.timer=null;await db.collection(C('brands')).doc(editingBrand).delete();$('#dlg-brand').close()}));
+
+/* ---------- cliques ---------- */
+document.addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('[data-close]')){t.closest('dialog').close();return}
+  const aa=t.closest('[data-alert-all]'); if(aa){openAll(aa.dataset.alertAll);return}
+  if(t.closest('#dlg-all')&&t.closest('[data-edit],[data-grav-edit],[data-brand-edit]'))$('#dlg-all').close();
+  if(t.closest('#dlg-day')&&t.closest('[data-edit]'))$('#dlg-day').close();
+  const pdy=t.closest('[data-pday]'); if(pdy){openDay(pdy.dataset.pday,'post');return}
+  const pm=t.closest('[data-pmode]'); if(pm){pmode=pm.dataset.pmode;try{localStorage.setItem('agenda-pmode',pmode)}catch(_){}render();return}
+  const ed=t.closest('[data-edit]'); if(ed){openPost(ed.dataset.edit);return}
+  const be=t.closest('[data-brand-edit]'); if(be){openBrand(be.dataset.brandEdit);return}
+  const ge=t.closest('[data-grav-edit]'); if(ge){if($('#dlg-day').open)$('#dlg-day').close();openGrav(ge.dataset.gravEdit);return}
+  const gdy=t.closest('[data-gday]'); if(gdy){openDay(gdy.dataset.gday);return}
+  const px=t.closest('[data-pdel]'); if(px){const id=px.dataset.pdel;if(!px.classList.contains('arm')){document.querySelectorAll('.xdel.arm').forEach(b=>{b.classList.remove('arm');b.textContent='Excluir'});px.classList.add('arm');px.textContent='Confirmar';return}if(!guard())return;db.collection(C('posts')).doc(id).delete().then(()=>toast('Post excluído'),fail);return}
+  const gx=t.closest('[data-gdel]'); if(gx){const id=gx.dataset.gdel;if(!gx.classList.contains('arm')){document.querySelectorAll('.xdel.arm').forEach(b=>{b.classList.remove('arm');b.textContent='Excluir'});gx.classList.add('arm');gx.textContent='Confirmar';return}if(!guard())return;db.collection(C('gravacoes')).doc(id).delete().then(()=>toast('Gravação excluída'),fail);return}
+  const gn=t.closest('[data-gnew]'); if(gn&&!t.closest('dialog')){openGrav(null,{date:gn.dataset.gnew});return}
+  const nd=t.closest('[data-new-delivery]'); if(nd){openPost(null,nd.dataset.nodate?{brand:nd.dataset.newDelivery,date:'',nodate:true}:{brand:nd.dataset.newDelivery,date:defDate()});return}
+  const nw=t.closest('[data-new]'); if(nw&&!t.closest('dialog')){openPost(null,{date:nw.dataset.new});return}
+  const f=t.closest('[data-filter]'); if(f){listFilter=f.dataset.filter;render();return}
+  const ac=t.closest('button[data-acct]'); if(ac){setAcct(ac.dataset.acct);return}
+  const mn=t.closest('[data-mcnet]'); if(mn){mc.net=mn.dataset.mcnet;render();return}
+  const md=t.closest('[data-mcdays]'); if(md){mc.days=+md.dataset.mcdays;mc.items={};mc.state={};mc.retried={};render();return}
+  const mf=t.closest('[data-mcfilter]'); if(mf){mc.filter=mf.dataset.mcfilter;render();return}
+  const a=t.closest('[data-act]'); if(!a)return;
+  const act=a.dataset.act;
+  if(act==='new-post')openPost(null,{date:defDate()});
+  else if(act==='new-brand')openBrand(null);
+  else if(act==='new-grav')openGrav(null);
+  else if(act==='rotina'){if($('#dlg-day').open)$('#dlg-day').close();openRot()}
+  else if(act==='gav-edit')openGav();
+  else if(act==='gav-drive')driveCount(true);
+  else if(act==='gavL-drive'){if(e.target.closest('a'))return;driveCountL(true)}
+  else if(act==='prev'){cursor=new Date(cursor.getFullYear(),cursor.getMonth()-1,1);render()}
+  else if(act==='next'){cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1);render()}
+  else if(act==='mc-refresh'){mc.retried={};delete mc.brand[acct];const nets=view==='desempenho'?['instagram','tiktok']:[mc.net];nets.forEach(n=>mcLoad(n,true))}
+  else if(act==='today'){const n=new Date();cursor=new Date(n.getFullYear(),n.getMonth(),1);render()}
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.al.gav')){e.preventDefault();if(e.target.dataset.act==='gavL-drive')driveCountL(true);else openGav()}});
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.id==='perf-brand'){perfBrand=t.value;render();return}
+  if(t.dataset.mclink!==undefined){mcLinkAction(t);return}
+  if(t.dataset.gstatus){if(!guard()){render();return}try{await db.collection(C('gravacoes')).doc(t.dataset.gstatus).update({status:t.value,updatedAt:new Date().toISOString()});toast('Gravação: '+gstOf(t.value).n)}catch(err){fail(err)}return}
+  if(t.dataset.status){if(!guard()){render();return}try{await db.collection(C('posts')).doc(t.dataset.status).update({status:t.value,updatedAt:new Date().toISOString()});toast('Andamento: '+stOf(t.value).n)}catch(err){fail(err)}}
+});
+
+/* ---------- dados ---------- */
+route();
+(async()=>{
+  const timer=setTimeout(()=>setNote('Ainda não consegui carregar seus dados. Confira a conexão; a página continua tentando.'),10000);
+  db=window.claude&&window.claude.use?await window.claude.use('db'):null;
+  if(db)db.collection('rotina').doc('semana').onSnapshot(d=>{rotina=d.exists?d.data():null;render();renderDay()},()=>{});
+  if(!db){clearTimeout(timer);setNote('Abra esta página no claude.ai, logado, para ver e salvar sua agenda.');return}
+  subscribe(timer);
+  try{const u=await window.claude.use('user');if(u){const c=await u.can('data.write');if(c===false){canWrite=false;render()}}}catch(_){}
+})();
+function subscribe(timer){
+  unsubs.forEach(f=>f()); unsubs=[]; posts=[]; brands=[]; gravs=[]; gav=null; loaded={p:false,b:false};
+  unsubs.push(db.collection(C('gravacoes')).onSnapshot(s=>{gravs=s.docs.map(d=>({id:d.id,...d.data()}));render();renderDay()},()=>{}));
+  gavL=null;let gavLFirst=true;
+  unsubs.push(db.collection(C('config')).doc('gavetaLonga').onSnapshot(d=>{gavL=d.exists?d.data():null;render();if(gavLFirst&&!d.metadata?.fromCache){gavLFirst=false;driveCountL(false)}},()=>{}));
+  let gavFirst=true;
+  unsubs.push(db.collection(C('config')).doc('gaveta').onSnapshot(d=>{gav=d.exists?d.data():null;render();if(gavFirst&&!d.metadata?.fromCache){gavFirst=false;driveCount(false)}},()=>{}));
+  const settle=()=>{if(loaded.p&&loaded.b){clearTimeout(timer);setNote('')}};
+  unsubs.push(db.collection(C('posts')).onSnapshot(s=>{posts=s.docs.map(d=>({id:d.id,...d.data()}));setTimeout(renderDay,0);if(!s.metadata.fromCache)loaded.p=true;settle();render()},err=>{clearTimeout(timer);setNote('Não foi possível ler os posts ('+err.code+').')}));
+  unsubs.push(db.collection(C('brands')).onSnapshot(s=>{brands=s.docs.map(d=>({id:d.id,...d.data()}));if(!s.metadata.fromCache)loaded.b=true;settle();render()},err=>{clearTimeout(timer);setNote('Não foi possível ler as publis ('+err.code+').')}));
+}
+function setAcct(a){
+  if(!ACCTS[a]||a===acct)return; acct=a; perfBrand='todas';
+  try{localStorage.setItem('agenda-acct',a)}catch(_){}
+  applyAcct();
+  if(db){setNote('Carregando '+ACCTS[a].name+'…');subscribe(setTimeout(()=>setNote('Ainda não consegui carregar seus dados. Confira a conexão; a página continua tentando.'),10000))}
+  render();
+}
+function applyAcct(){
+  document.documentElement.dataset.acct=acct;
+  document.querySelectorAll('[data-acct]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.acct===acct))});
+}
+applyAcct();
+</script>
+
+</body></html>
