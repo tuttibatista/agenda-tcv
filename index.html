@@ -493,7 +493,7 @@ const PCT=v=>v==null?'—':v.toLocaleString('pt-BR',{maximumFractionDigits:1})+'
 
 let gravs=[],gav=null,editingGrav=null;
 let posts=[],brands=[],db=null,canWrite=true,loaded={p:false,b:false},unsubs=[];
-const ACCTS={tutti:{name:'@REDETCV',ig:'redetcv',folder:'@REDETCV › VÍDEOS EDITADOS',driveId:''}};
+const ACCTS={tutti:{name:'@REDETCV',ig:'redetcv',folder:'@TCV › GAVETA DE VÍDEOS › VÍDEOS CURTOS › EDITADOS',driveId:'1dx28aGs9xAQGQPYDBgn7W1-sX70Go3Xm'}};
 let acct='tutti';try{const a=localStorage.getItem('agenda-acct');if(ACCTS[a])acct=a}catch(_){}
 const C=n=>acct==='tutti'?n:acct+'_'+n;
 let view='agenda',cursor=new Date(),listFilter='todos',perfBrand='todas',editingPost=null,editingBrand=null;
@@ -586,7 +586,7 @@ const weekKey=()=>{const d=parse(TODAY);d.setDate(d.getDate()-((d.getDay()+6)%7)
 async function driveCount(force){
   const a=acct, folderId=ACCTS[a].driveId;
   if(!db||!folderId||drv.state[a]==='loading')return;
-  if(!force&&(drv.tried[a]||(gav&&gav.source==='drive'&&gav.at&&Date.now()-Date.parse(gav.at)<6*3600e3)))return;
+  if(!force&&drv.tried[a])return; // conta de novo no Drive toda vez que a página abre
   drv.tried[a]=true;drv.state[a]='loading';drv.err[a]=null;render();
   try{
     if(!mcp) mcp=window.claude&&window.claude.use?await window.claude.use('mcp'):null;
@@ -686,7 +686,7 @@ function openGav(){
   $('#gav-h').textContent='Gaveta de editados · '+ACCTS[acct].name;
   $('#gv-count').value=c==null?'':c;
   $('#gv-folder').value=(gav&&gav.folder)||ACCTS[acct].folder;
-  $('#gav-info').innerHTML=ACCTS[acct].driveId?`A agenda conta sozinha os vídeos da pasta <b>${esc(ACCTS[acct].folder)}</b> no Google Drive (com as subpastas) toda vez que você abre a página, e guarda quantos tinha na segunda de cada semana. Tirou um vídeo da pasta, o número diminui. ${gav&&gav.source==='drive'&&gav.at?'Última contagem: '+new Date(gav.at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'.':''} ${esc(driveMsg())}<br><button class="btn primary" type="button" data-act="gav-drive" style="margin-top:8px"${drv.state[acct]==='loading'?' disabled':''}>Atualizar do Drive agora</button> <a class="btn" href="https://drive.google.com/drive/folders/${ACCTS[acct].driveId}" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block;text-decoration:none;color:inherit">Abrir a pasta</a><br><span style="display:block;margin-top:10px">Se precisar, dá para corrigir o número à mão aqui embaixo.</span>`:`Informe aqui embaixo quantos vídeos editados estão prontos na pasta. A agenda compara com os posts marcados até o fim do mês.`;
+  $('#gav-info').innerHTML=ACCTS[acct].driveId?`A agenda conta sozinha os vídeos da pasta <b>${esc(ACCTS[acct].folder)}</b> no Google Drive (com as subpastas) toda vez que a página abre (e a cada 10 minutos com ela aberta), e guarda quantos tinha na segunda de cada semana. Tirou um vídeo da pasta, o número diminui. ${gav&&gav.source==='drive'&&gav.at?'Última contagem: '+new Date(gav.at).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+'.':''} ${esc(driveMsg())}<br><button class="btn primary" type="button" data-act="gav-drive" style="margin-top:8px"${drv.state[acct]==='loading'?' disabled':''}>Atualizar do Drive agora</button> <a class="btn" href="https://drive.google.com/drive/folders/${ACCTS[acct].driveId}" target="_blank" rel="noopener" style="margin-top:8px;display:inline-block;text-decoration:none;color:inherit">Abrir a pasta</a><br><span style="display:block;margin-top:10px">Se precisar, dá para corrigir o número à mão aqui embaixo.</span>`:`Informe aqui embaixo quantos vídeos editados estão prontos na pasta. A agenda compara com os posts marcados até o fim do mês.`;
   saveMsg('gav','');
   $('#dlg-gav').showModal();
 }
@@ -1262,6 +1262,8 @@ function applyAcct(){
   document.querySelectorAll('[data-acct]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.acct===acct))});
 }
 applyAcct();
+setInterval(()=>{if(document.visibilityState==='visible')driveCount(true)},600000);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&gav&&gav.at&&Date.now()-Date.parse(gav.at)>120000)driveCount(true)});
 </script>
 
 </body></html>
