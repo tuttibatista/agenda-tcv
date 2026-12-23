@@ -93,6 +93,11 @@ main .in{padding-block:18px 48px;display:flex;flex-direction:column;gap:18px}
 .gsq .gplus{position:absolute;right:7px;top:5px;color:var(--muted);font-size:16px;opacity:0}
 .gsq:hover .gplus{opacity:1}
 .gwk{grid-column:1/-1;height:0}
+.gtop{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.who,.whoh{display:inline-block;font-size:11px;font-weight:800;line-height:1.2;padding:2px 7px;border-radius:99px;color:var(--ink);background:color-mix(in srgb,var(--w) 24%,var(--surface));border:1px solid color-mix(in srgb,var(--w) 70%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.whoh{display:block;width:fit-content;margin:3px auto 0;text-transform:none;letter-spacing:0}
+.psq .gplus{top:auto;bottom:5px}
+@media (max-width:720px){.psq .who{display:none}.whoh{font-size:9.5px;padding:1px 5px}}
 .gsq .rt{font-size:11px;font-weight:700;line-height:1.2;padding:2px 5px;border-radius:4px;border-left:3px solid var(--rot);background:color-mix(in srgb,var(--rot) 22%,var(--surface));color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
 .gsq.rot:not(.has){border-color:color-mix(in srgb,var(--rot) 60%,var(--line))}
 .rot-box{border:1px solid color-mix(in srgb,var(--rot) 60%,var(--line));background:color-mix(in srgb,var(--rot) 12%,var(--surface));border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
@@ -475,6 +480,10 @@ const CORES=['#8b2cf5','#ef8f2a','#2360c4','#d33a2c','#1d8738','#d93f8f','#0e8f9
 const DOW=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
 const DOW3=['dom','seg','ter','qua','qui','sex','sáb'];
 const GST=[{k:'planejada',n:'Planejada',c:'agendado'},{k:'gravada',n:'Gravada',c:'postado'},{k:'cancelada',n:'Cancelada',c:'ideia'}];
+/* escala "Um vídeo todo dia" (TCV · Planejamento 2027): quem faz o vídeo de cada dia da semana */
+const ESCALA={1:'Rafa',2:'Tutti',3:'Carlos',4:'Davi',5:'Rafa',6:'Carlos',0:'Davi'};
+const PESSOA={Rafa:'#e0559a',Tutti:'#8fbf00',Carlos:'#2f8cff',Davi:'#e8901a'};
+const whoTag=(dow,cls='who')=>{const n=ESCALA[dow];return n?`<span class="${cls}" style="--w:${PESSOA[n]}">${n}</span>`:''};
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 
 const $=s=>document.querySelector(s);
@@ -832,15 +841,15 @@ function renderAgenda(){
   const y=cursor.getFullYear(),m=cursor.getMonth();
   const off=(new Date(y,m,1).getDay()+6)%7, last=new Date(y,m+1,0).getDate();
   const cells=Math.ceil((off+last)/7)*7, g=byDate();
-  let h='<div class="gcal" role="grid" aria-label="Calendário de postagem">'+['seg','ter','qua','qui','sex','sáb','dom'].map(d=>`<div class="gw">${d}</div>`).join('');
+  let h='<div class="gcal" role="grid" aria-label="Calendário de postagem">'+['seg','ter','qua','qui','sex','sáb','dom'].map((d,i)=>`<div class="gw">${d}${whoTag((i+1)%7,'whoh')}</div>`).join('');
   for(let i=0;i<cells;i++){
     const d=new Date(y,m,1-off+i),s=iso(d);
     if(d.getMonth()!==m){h+='<div class="gsq psq out" aria-hidden="true"></div>';continue}
     const items=g[s]||[], cls=(s===TODAY?' today':'')+(s<TODAY?' past':'')+(items.length?' has':'')+(items.some(isLate)?' late':'');
-    const lab=`${DOW[d.getDay()]} ${ddmm(s)}: `+(items.length?items.length+' post'+(items.length===1?'':'s'):'nada marcado');
+    const lab=`${DOW[d.getDay()]} ${ddmm(s)}${ESCALA[d.getDay()]?', vídeo de '+ESCALA[d.getDay()]:''}: `+(items.length?items.length+' post'+(items.length===1?'':'s'):'nada marcado');
     const lines=items.slice(0,3).map(p=>{const b=brandById(p.brand);return `<span class="pl${isLate(p)?' late':''}" style="--c:var(--st-${esc(p.status)})">${p.time?esc(p.time)+' ':''}${b?'● ':''}${esc(p.title)}</span>`}).join('');
-    h+=items.length?`<button class="gsq psq${cls}" type="button" data-pday="${s}" aria-label="${esc(lab)}"><span class="gn">${d.getDate()}</span>${lines}${items.length>3?`<span class="pmore">+${items.length-3} mais</span>`:''}<span class="pdots">${items.map(p=>`<i style="--c:var(--st-${esc(p.status)})"></i>`).join('')}</span></button>`
-      :`<button class="gsq psq${cls}" type="button" data-new="${s}" aria-label="${esc(lab)}. Planejar post"><span class="gn">${d.getDate()}</span><span class="gplus" aria-hidden="true">+</span></button>`;
+    h+=items.length?`<button class="gsq psq${cls}" type="button" data-pday="${s}" aria-label="${esc(lab)}"><span class="gtop"><span class="gn">${d.getDate()}</span>${whoTag(d.getDay())}</span>${lines}${items.length>3?`<span class="pmore">+${items.length-3} mais</span>`:''}<span class="pdots">${items.map(p=>`<i style="--c:var(--st-${esc(p.status)})"></i>`).join('')}</span></button>`
+      :`<button class="gsq psq${cls}" type="button" data-new="${s}" aria-label="${esc(lab)}. Planejar post"><span class="gtop"><span class="gn">${d.getDate()}</span>${whoTag(d.getDay())}</span><span class="gplus" aria-hidden="true">+</span></button>`;
   }
   $('#view').innerHTML=undatedHtml()+h+'</div>';
 }
@@ -857,10 +866,10 @@ function renderLista(){
     if(listFilter==='publis') items=items.filter(p=>p.brand);
     if(listFilter==='pendentes') items=items.filter(p=>p.status!=='postado');
     const cls=(s===TODAY?' today':'')+wk;
-    if(!items.length){ if(listFilter==='todos') rows+=`<tr class="${cls}"><td class="wd">${DOW[d.getDay()]}</td><td class="num">${ddmm(s)}</td><td colspan="5"><button class="add" type="button" data-new="${s}">+ planejar</button></td></tr>`; continue;}
+    if(!items.length){ if(listFilter==='todos') rows+=`<tr class="${cls}"><td class="wd">${DOW[d.getDay()]} ${whoTag(d.getDay())}</td><td class="num">${ddmm(s)}</td><td colspan="5"><button class="add" type="button" data-new="${s}">+ planejar</button></td></tr>`; continue;}
     for(const p of items){
       const b=brandById(p.brand);
-      rows+=`<tr class="${cls}${isLate(p)?' late':''}"><td class="wd">${DOW[d.getDay()]}</td><td class="num">${ddmm(s)}</td><td><button class="link" type="button" data-edit="${p.id}">${esc(p.title)}</button>${p.time?` <span class="muted">(${esc(p.time)})</span>`:''}${p.collab?` <span class="muted">· ${esc(p.collab)}</span>`:''}</td><td class="muted">${esc([p.rede,p.formato].filter(Boolean).join(' · '))||'—'}</td><td>${b?`<span class="pill" style="--c:${esc(b.color)}"><i class="dot" style="background:${esc(b.color)}"></i>${esc(b.name)}</span>`:'<span class="muted">—</span>'}</td><td>${stSelect(p)}</td><td>${canWrite?`<button class="xdel" type="button" data-pdel="${p.id}" aria-label="Excluir post ${esc(p.title)}">Excluir</button>`:''}</td></tr>`;
+      rows+=`<tr class="${cls}${isLate(p)?' late':''}"><td class="wd">${DOW[d.getDay()]} ${whoTag(d.getDay())}</td><td class="num">${ddmm(s)}</td><td><button class="link" type="button" data-edit="${p.id}">${esc(p.title)}</button>${p.time?` <span class="muted">(${esc(p.time)})</span>`:''}${p.collab?` <span class="muted">· ${esc(p.collab)}</span>`:''}</td><td class="muted">${esc([p.rede,p.formato].filter(Boolean).join(' · '))||'—'}</td><td>${b?`<span class="pill" style="--c:${esc(b.color)}"><i class="dot" style="background:${esc(b.color)}"></i>${esc(b.name)}</span>`:'<span class="muted">—</span>'}</td><td>${stSelect(p)}</td><td>${canWrite?`<button class="xdel" type="button" data-pdel="${p.id}" aria-label="Excluir post ${esc(p.title)}">Excluir</button>`:''}</td></tr>`;
     }
   }
   if(!rows) rows=`<tr><td colspan="7" class="muted" style="padding:20px">Nada com esse filtro em ${MES[m]}.</td></tr>`;
