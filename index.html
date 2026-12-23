@@ -483,7 +483,7 @@ const GST=[{k:'planejada',n:'Planejada',c:'agendado'},{k:'gravada',n:'Gravada',c
 /* escala "Um vídeo todo dia" (TCV · Planejamento 2027): quem faz o vídeo de cada dia da semana */
 const ESCALA={1:'Rafa',2:'Tutti',3:'Carlos',4:'Davi',5:'Rafa',6:'Carlos',0:'Davi'};
 const PESSOA={Rafa:'#e0559a',Tutti:'#8fbf00',Carlos:'#2f8cff',Davi:'#e8901a'};
-const whoTag=(dow,cls='who')=>{const n=ESCALA[dow];return n?`<span class="${cls}" style="--w:${PESSOA[n]}">${n}</span>`:''};
+const whoTag=(dow,cls='who')=>{if(view==='longos')return '';const n=ESCALA[dow];return n?`<span class="${cls}" style="--w:${PESSOA[n]}">${n}</span>`:''};
 const MES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
 
 const $=s=>document.querySelector(s);
@@ -846,7 +846,7 @@ function renderAgenda(){
     const d=new Date(y,m,1-off+i),s=iso(d);
     if(d.getMonth()!==m){h+='<div class="gsq psq out" aria-hidden="true"></div>';continue}
     const items=g[s]||[], cls=(s===TODAY?' today':'')+(s<TODAY?' past':'')+(items.length?' has':'')+(items.some(isLate)?' late':'');
-    const lab=`${DOW[d.getDay()]} ${ddmm(s)}${ESCALA[d.getDay()]?', vídeo de '+ESCALA[d.getDay()]:''}: `+(items.length?items.length+' post'+(items.length===1?'':'s'):'nada marcado');
+    const lab=`${DOW[d.getDay()]} ${ddmm(s)}${ESCALA[d.getDay()]&&view!=='longos'?', vídeo de '+ESCALA[d.getDay()]:''}: `+(items.length?items.length+' post'+(items.length===1?'':'s'):'nada marcado');
     const lines=items.slice(0,3).map(p=>{const b=brandById(p.brand);return `<span class="pl${isLate(p)?' late':''}" style="--c:var(--st-${esc(p.status)})">${p.time?esc(p.time)+' ':''}${b?'● ':''}${esc(p.title)}</span>`}).join('');
     h+=items.length?`<button class="gsq psq${cls}" type="button" data-pday="${s}" aria-label="${esc(lab)}"><span class="gtop"><span class="gn">${d.getDate()}</span>${whoTag(d.getDay())}</span>${lines}${items.length>3?`<span class="pmore">+${items.length-3} mais</span>`:''}<span class="pdots">${items.map(p=>`<i style="--c:var(--st-${esc(p.status)})"></i>`).join('')}</span></button>`
       :`<button class="gsq psq${cls}" type="button" data-new="${s}" aria-label="${esc(lab)}. Planejar post"><span class="gtop"><span class="gn">${d.getDate()}</span>${whoTag(d.getDay())}</span><span class="gplus" aria-hidden="true">+</span></button>`;
