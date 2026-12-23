@@ -9,7 +9,7 @@
 /* Layout: faixa verde do @ como na planilha antiga, faixa de alertas, abas de trabalho (agenda, lista, publis, desempenho) */
 :root{
   --bg:#f1f4ed; --surface:#ffffff; --sunk:#e7ece1; --ink:#16200e; --muted:#5a6650; --line:#d6ddcd;
-  --band:#2f6b1f; --band-eo:#6a2bc4; --on-band:#ffffff; --accent:#2f6b1f; --on-accent:#ffffff; --danger:#c8372a;
+  --band:#1D713E; --band-eo:#6a2bc4; --on-band:#ffffff; --accent:#1D713E; --on-accent:#ffffff; --danger:#c8372a;
   --st-ideia:#7b8474; --st-gravar:#cc3426; --st-editar:#b87300; --st-aprovar:#7539db; --st-aprovado:#0b8a8f; --st-agendado:#2360c4; --rot:#e9b824; --st-postado:#1d8738;
   --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
   --f-body:"Figtree",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
@@ -34,13 +34,13 @@ button{cursor:pointer}
 h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
 
 /* faixa: gramado de estádio com listras de corte */
-.band{background:repeating-linear-gradient(90deg,transparent 0 64px,rgb(255 255 255/.05) 64px 128px),radial-gradient(120% 140% at 85% -20%,#3f9a24 0,transparent 55%),linear-gradient(180deg,#123d0a,#0b2a07);color:var(--on-band);border-bottom:3px solid #b8f02a}
+.band{background:repeating-linear-gradient(90deg,transparent 0 64px,rgb(255 255 255/.045) 64px 128px),radial-gradient(120% 140% at 85% -20%,#1D713E 0,transparent 60%),#0C3018;color:#fff;border-bottom:3px solid #C6FF00}
 .brandrow{display:flex;align-items:center;gap:14px}
-.tcvlogo{width:clamp(64px,10vw,92px);height:auto;flex:none;filter:drop-shadow(0 6px 14px rgb(0 0 0/.35))}
+.tcvlogo{width:clamp(84px,13vw,128px);height:auto;flex:none;filter:drop-shadow(0 6px 14px rgb(0 0 0/.35))}
 .tcvname{font-family:var(--f-display);font-weight:800;font-size:clamp(30px,5.5vw,52px);line-height:1;letter-spacing:-.02em}
-.tcvname b{color:#c6f53a;font-weight:800}
+.tcvname b{color:#C6FF00;font-weight:800}
 .band .acct{font-size:clamp(15px,2.2vw,20px);opacity:.9;padding:4px 10px;margin-top:6px}
-.tabs a[aria-current="page"]{box-shadow:inset 0 3px 0 #b8f02a}
+.tabs a[aria-current="page"]{box-shadow:inset 0 3px 0 #00CC66}
 :root[data-acct="eotutti"] .band{background:var(--band-eo)}
 .accts{display:flex;gap:4px 6px;flex-wrap:wrap;margin-left:-10px}
 .acct{all:unset;cursor:pointer;font-family:var(--f-display);font-weight:800;font-size:clamp(22px,4.2vw,40px);letter-spacing:-.015em;line-height:1;padding:5px 10px;border-radius:10px;opacity:.55}
@@ -317,7 +317,7 @@ dialog form{display:flex;flex-direction:column}
     <div class="top">
       <div>
         <div class="brandrow">
-          <svg class="tcvlogo" viewBox="0 0 120 120" role="img" aria-label="Logo TCV"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8ff3c"/><stop offset="1" stop-color="#7fd321"/></linearGradient></defs><path d="M60 4 108 20v38c0 30-21 50-48 58C33 108 12 88 12 58V20Z" fill="#0b2a07" stroke="url(#tg)" stroke-width="6"/><path d="M60 16 96 28v30c0 22-15 38-36 45-21-7-36-23-36-45V28Z" fill="none" stroke="#ffffff" stroke-opacity=".18" stroke-width="2"/><circle cx="60" cy="86" r="9" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/><text x="60" y="70" text-anchor="middle" font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="800" font-size="40" letter-spacing="-1" fill="url(#tg)">TCV</text></svg>
+          <img class="tcvlogo" src="logo-tcv.png" alt="Logo TCV" width="360" height="314">
           <div>
             <div class="kicker">Agenda de conteúdo</div>
             <div class="tcvname">Agenda <b>TCV</b></div>
